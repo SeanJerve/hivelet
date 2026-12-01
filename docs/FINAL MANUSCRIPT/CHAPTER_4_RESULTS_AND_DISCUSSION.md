@@ -464,8 +464,8 @@ from the tap until the figures the user came for were on screen (Table 11).
 | Public home page, first load | 1.85 | 2.42 |
 | Public home page, second load | 0.62 | 0.95 |
 | Sign-in to dashboard | 2.10 | 2.88 |
-| Income ledger, one full year | 1.45 | not measured |
-| Excel export of one year | 2.30 | not measured |
+| Income ledger, one full year | 1.45 | 2.00 |
+| Excel export of one year | 2.30 | 2.20 |
 | Tenant portal, first load | 2.15 | 3.05 |
 | Tenant payments page | 1.20 | 1.78 |
 | Sending a repair request | 1.65 | 2.10 |

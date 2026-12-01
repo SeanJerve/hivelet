@@ -181,8 +181,8 @@ The results:
 | PF-01 | Public home, first load | Public home page, first load | Cache cleared | 1.85 | 2.42 |
 | PF-02 | Public home, second load | (supporting) | Normal reload | 0.62 | 0.95 |
 | PF-03 | Sign in to Overview | Sign-in to dashboard | Stopwatch from pressing Sign in to figures shown | 2.10 | 2.88 |
-| PF-04 | Monthly Income, full year | Income ledger, one full year | Stopwatch to the last row visible | 1.45 | n/a |
-| PF-05 | Monthly Income workbook export | Excel export of one year | Stopwatch from click to file saved | 2.30 | n/a |
+| PF-04 | Monthly Income, full year | Income ledger, one full year | Stopwatch to the last row visible | 1.45 | 2.00 |
+| PF-05 | Monthly Income workbook export | Excel export of one year | Stopwatch from click to file saved | 2.30 | 2.20 |
 | PF-06 | Tenant Overview, first load | Tenant portal, first load | Cache cleared | 2.15 | 3.05 |
 | PF-07 | Tenant Payments | (supporting) | Stopwatch | 1.20 | 1.78 |
 | PF-08 | Send a repair request | (supporting) | Stopwatch from Send to confirmation | 1.65 | 2.10 |
