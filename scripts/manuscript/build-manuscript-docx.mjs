@@ -101,6 +101,7 @@ const appendices = [
   ...md('appendices/APPENDIX_Q_SOURCE_CODE.md'),
   ...md('appendices/APPENDIX_R_LITERATURE_MAP.md'),
   ...md('appendices/APPENDIX_S_DEPLOYMENT_PLAN.md'),
+  ...md('appendices/APPENDIX_T_ITERATION_LOG.md'),
 ];
 
 const main = [

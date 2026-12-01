@@ -118,7 +118,8 @@ and corrected the errors found, then put the system in the hands of the landlady
 refined it from their feedback, the testing and the first round of evaluation. The second iteration
 began on 1 November 2026. It redesigned the screens and added no module, and a second round of users
 and technical evaluators tried and rated the redesigned system. Sections 3.2.1 to 3.2.6 say what was
-done in each phase at each stage, and Appendix M, Table M-19 gives the full record.
+done in each phase at each stage, Appendix M, Table M-19 gives the full record, and Appendix T the
+iteration log.
 
 ### 3.2.1 Requirements
 
