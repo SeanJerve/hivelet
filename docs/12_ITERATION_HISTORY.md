@@ -1,5 +1,9 @@
 # HIVELET — ITERATION HISTORY
 
+> **Replaced on 1 December 2026.** This record uses the three-iteration plan of October. The paper
+> settled on two iterations after a first build on 13 November 2026, and the current iteration log is
+> `FINAL/FORM_2_EVIDENCE/ITERATION_LOG.md`. Kept for its history; do not hand it in.
+
 **Project:** Hivelet — A Web-Based Apartment Management System for Fe Galang Da Silva Boarding House
 **Client:** Mrs. Fe Galang Da Silva, proprietor — Legazpi City, Albay
 **Team:** Bicol University Group 4 — IT 124 Capstone Project 2

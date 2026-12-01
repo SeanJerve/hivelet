@@ -50,7 +50,7 @@ const ITEMS = [
     files: [md('FINAL/DEMO_SCRIPT.md', 'Demo script.docx')],
     text: { 'The live system.txt': 'https://hivelet.vercel.app\n\nThe landlady and each tenant sign in with their own account. The demonstration uses the test tenant in unit PH (DEMO_SCRIPT, the day before).\n' } },
   { no: '07', name: 'Revision log', asks: 'Revisions after testing documented, and the revision log up to date.', who: 'Programming Adviser',
-    files: [md('FINAL/FORM_2_EVIDENCE/REVISION_LOG.md', 'Revision log.docx')] },
+    files: [md('FINAL/FORM_2_EVIDENCE/REVISION_LOG.md', 'Revision log.docx'), md('FINAL/FORM_2_EVIDENCE/ITERATION_LOG.md', 'Iteration log.docx')] },
   { no: '08', name: 'Test plan and test results', asks: 'The test plan executed: at least 90% of cases pass, every critical defect logged and resolved.', who: 'Programming Adviser',
     files: [md('FINAL/appendices/APPENDIX_L_TEST_CASES.md', 'Appendix L - Test cases and results (30 September 2026).docx'), md('docs/TESTING_DAY/results/RERUN_2026-11-04.md', 'Rerun of the 114 test cases (4 November 2026).docx')],
     text: { 'Summary.txt': '82 of 83 test cases passed on 30 September 2026 (98.8%), above the 90% Form 2 asks for. No critical defect was found in any activity: 35 defects were found, 32 resolved and 3 accepted as low risk with the reason recorded (Chapter 4, Table 4-20). Table 4-12 gives the results by test level. On 4 November 2026, after the redesign, 77 of the 114 cases were run and passed (21 with wording the redesign changed), the other 37 need a person and were left for one, and none failed.\n' } },
@@ -116,7 +116,7 @@ const EXTRA = [
 // ---------------------------------------------------------------------------------------------
 async function toDocx(from, to) {
   const file = path.join(repo, from);
-  const children = convert(fs.readFileSync(file, 'utf8'), { baseDir: path.dirname(file), firstHeadingPageBreak: false });
+  const children = convert(fs.readFileSync(file, 'utf8'), { baseDir: path.dirname(file), firstHeadingPageBreak: false, keepTablesWhole: false });
   const doc = new Document({
     styles: { default: { ...HEADING_STYLES, document: { run: { font: FONT, size: BODY } } }, paragraphStyles: CAPTION_STYLES },
     sections: [{ properties: { page: { size: { width: PAGE.width, height: PAGE.height }, margin: { top: PAGE.top, bottom: PAGE.bottom, left: PAGE.left, right: PAGE.right } } }, children }],
