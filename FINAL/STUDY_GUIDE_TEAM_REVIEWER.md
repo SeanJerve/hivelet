@@ -98,6 +98,7 @@ Say a number only if it is on this page or in a chapter. If you forget one, say 
 | Requirements | **44** functional, **49** business rules, **10** non-functional |
 | As worded / in part / not as worded | 33 / 9 / 2 against the final system, 13 Nov (25 / 15 / 1 interface only / 3 in September). App. M, Table M-32 |
 | Iterations | **2**, after a first build (24 Jul to 28 Aug): 12 Sep to 31 Oct (22 errors corrected first, then testing and the first evaluation); from 1 Nov (interface redesign and the second evaluation) |
+| Iteration log | **Appendix T**: Tables T-1 to T-3. Commits: **95** first build, **1,732** Iteration 1, **323** Iteration 2 (to 30 Nov) |
 | Database | **21** tables and 37 foreign keys in the ERD; **24** tables and 238 columns in Appendix N (three are backups from corrections) |
 | Routes checked against the permission matrix | **60** (administrator and tenant, 10 Nov); **71** request handlers reviewed for security (2 Oct) |
 | App size when installed | about **1.2 MB** |

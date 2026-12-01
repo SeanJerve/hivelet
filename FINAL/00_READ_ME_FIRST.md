@@ -1,6 +1,6 @@
 # FINAL: the manuscript, ready for Word
 
-**What is left to do, as a checklist with what each item is and why: [00_TO_DO_CHECKLIST.md](00_TO_DO_CHECKLIST.md).** Start there. The same items, with their P and B numbers, are in [00_NEEDS_YOUR_ATTENTION.md](00_NEEDS_YOUR_ATTENTION.md).
+**The final copy of the paper is the Google Doc "DEC 1 FINAL COPY" in the team's FINALS!!! Drive folder, beside the complete reviewer (`HIVELET COMPLETE REVIEWER.pdf` here).** What is left to do is in [QUESTIONS_TO_FINALIZE.md](QUESTIONS_TO_FINALIZE.md), Section 1, and the Form 2 items in [DEFENSE_CHECKLIST_STATUS.md](DEFENSE_CHECKLIST_STATUS.md).
 
 **Everything for the defense checklist, one folder per Form 2 item:** `_DEFENSE CHECKLIST/` in the
 hivelet folder, outside the code, committed so both machines have it. **The repository is public until
@@ -41,7 +41,7 @@ glossary, and the frontend and backend file-by-file guides.
 | File or folder | What it is | Use it to |
 | :--- | :--- | :--- |
 | `00_READ_ME_FIRST.md` | This file | Find anything here, and paste the paper into Word |
-| `00_NEEDS_YOUR_ATTENTION.md` | Everything still waiting on a person, in one list | See what is left before the defense |
+| `HIVELET COMPLETE REVIEWER.pdf` | The study guides, slide script and demo script as one PDF (`node scripts/manuscript/build-reviewer.mjs`, then Word) | Study for the defense |
 | `00_HOW_TO_STUDY.md` | Which study guide answers which question, and a reading order | Start studying |
 | `01_ABSTRACT.md` to `08_APPENDICES.md` | The paper, one file per part, built from the sources. Never edit these | Paste into Word (Section 1) |
 | `appendices/` | Appendices C, F, I, J, K, L, M, N, O, Q and R in full | Paste after `08_APPENDICES.md` |
@@ -49,7 +49,6 @@ glossary, and the frontend and backend file-by-file guides.
 | `DEFENSE_CHECKLIST_STATUS.md` | Form 2 and the Proponent's Checklist, item by item: what to attach, whether it is ready, who acts | Prepare the pre-defense clearance |
 | `FORM_2_EVIDENCE/` | The revision log (Form 2 item 7) and the deployment report (item 10), with a README | Print and attach to Form 2 |
 | `QUESTIONS_TO_FINALIZE.md` | Every question the paper raised (P numbers), with its answer or what it waits for | Look up why something is the way it is |
-| `TO_FOLLOW.md` | Papers the team will bring later (signatures, scans, front matter) | Know what to hand Claude when it arrives |
 | `HIVELET DEFENSE SLIDES.pptx` | The 20 defense slides | Present |
 | `DEFENSE_PRESENTATION_SCRIPT.md` | What to say on each slide, in four speaking blocks | Rehearse the talk |
 | `DEMO_SCRIPT.md` | The live demonstration step by step, and what to do if it fails | Rehearse the demo |
@@ -99,7 +98,7 @@ glossary, and the frontend and backend file-by-file guides.
 
 ## 3. What is still open
 
-The full list, with who acts on each, is [00_NEEDS_YOUR_ATTENTION.md](00_NEEDS_YOUR_ATTENTION.md). In the paper itself:
+The full list, with who acts on each, is [QUESTIONS_TO_FINALIZE.md](QUESTIONS_TO_FINALIZE.md), Section 1. In the paper itself:
 
 | Where | What | Who |
 | :--- | :--- | :--- |

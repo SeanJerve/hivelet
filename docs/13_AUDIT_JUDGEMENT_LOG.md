@@ -2243,7 +2243,7 @@ never on a line number from a document. This sentence previously read "~2,600
 lines" with no date, which had itself gone stale by about 270 lines — the exact
 failure mode it exists to warn about. Every figure of this kind in the repository
 is a dated snapshot, not a standing fact: the architecture documents say 2,263
-"Recounted 2026-09-13", and `docs/12_ITERATION_HISTORY.md` says ~2,500 with no
+"Recounted 2026-09-13", and `docs/12_ITERATION_HISTORY.md` (removed 1 Dec 2026, in the git history) said ~2,500 with no
 date. Treat all three as history and measure it yourself.
 
 ---

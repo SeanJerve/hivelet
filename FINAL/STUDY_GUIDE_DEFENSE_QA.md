@@ -159,6 +159,13 @@ transferred, the "first design" of Appendix I). Iteration 1, 12 September to 31 
 answers, real users, testing and the first round of evaluation. Iteration 2, from 1 November: the
 interface redesign and the second round of evaluation. *Section 4.2.1; Appendix M, Table M-19.*
 
+**Do you have an iteration log?**
+Yes, Appendix T. Table T-1 compares the first build and the two iterations (dates, goal, commits,
+testing, evaluation), Table T-2 gives the one code change to each core module in each iteration,
+which Figures 3-13 to 3-24 show in the editor, and Table T-3 the work week by week with its commit
+count. The revision log is a separate record: what each round of testing found and what was changed
+because of it. *Appendix T; Form 2, item 7.*
+
 **The first evaluation was of an earlier design. Do the results still hold?**
 Yes. The system was evaluated twice: in Iteration 1, and again in Iteration 2 on the redesigned
 system, which is the result Section 4.4 reports. Iteration 2 changed how the screens look and joined the

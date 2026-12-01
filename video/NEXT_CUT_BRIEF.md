@@ -102,7 +102,7 @@ photographs, if it judges they make the better film.
 - **Separate from Film A.** Build it in its own folder, `video-free/`, with its own `package.json`, so
   nothing installed for it can change or break Film A. Render to `video-free/out/hivelet-free.mp4`.
 - **The facts and the rules of section 3.** Every number, name and claim must be true and come from
-  the paper (the fixed facts in `FINAL/00_PROMPTS_FOR_FINALIZING.md`, Prompt 2). Sample people and
+  the paper (the numbers table in `FINAL/STUDY_GUIDE_TEAM_REVIEWER.md`). Sample people and
   amounts only. No real tenant, and no real person's face or voice, except the building photograph
   already in `video/public/fe-galang-building.webp`.
 - **The app as it is.** Whatever the film shows of Hivelet must look like the app now: rebuilt from its

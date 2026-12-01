@@ -24,7 +24,7 @@ on, a quiz and the plan for the day). Sean shares it from the page's Share menu.
 | What a reference found and where the paper uses it | `STUDY_GUIDE_REFERENCES.md` |
 | What to say on each slide | `DEFENSE_PRESENTATION_SCRIPT.md` and `HIVELET DEFENSE SLIDES.pptx` |
 | How to run the live demo, and what to do if it fails | `DEMO_SCRIPT.md` |
-| What is still waiting on someone | `00_NEEDS_YOUR_ATTENTION.md` |
+| What is still waiting on someone | `QUESTIONS_TO_FINALIZE.md`, Section 1, and `DEFENSE_CHECKLIST_STATUS.md` |
 
 ## A reading order
 

@@ -1313,7 +1313,8 @@ The section then has four labelled parts.
 **Table 4-10. Page load and response times (30 September 2026, seconds)**
 - *What it shows*: how many seconds each screen took on the laptop and on the phone.
 - *How to read it*: each row is a screen; the two number columns are laptop and phone; lower is
-  faster. "not measured" means no phone timing. The important cell is **Tenant portal, first load:
+  faster. The phone times for the income ledger (2.00) and the Excel export (2.20) were
+  typed in on 1 December; until then those two cells read "not measured". The important cell is **Tenant portal, first load:
   3.05** on the phone (the slowest). Note that a second load of the public page is much faster (0.62
   and 0.95) because the files are already on the device.
 
@@ -1970,6 +1971,17 @@ Each change is recorded with its author, date and reason.
 **Appendix R. Literature Map.** Figure R-1 maps the literature of Chapter 2: the problem at the top,
 the five themes of Sections 2.1.1 to 2.1.5 under it, each with what its studies found, then the
 synthesis (2.1.6) narrowing to the gap (2.2) and to this study. Form 3A asks for it.
+
+**Appendix S. Deployment Plan Diagram.** Figure S-1 draws the deployment plan of Section 4.5: the five
+stages of Table 4-22, the path a change takes to the running system, and the turnover to the landlady.
+Table S-1 says where the paper states each part. It adds nothing new to the plan.
+
+**Appendix T. Iteration Log.** The Agile record, iteration by iteration. Table T-1 compares the first
+build (24 July to 28 August, 95 commits), Iteration 1 (12 September to 31 October, 1,732 commits) and
+Iteration 2 (from 1 November, 323 commits to 30 November). Table T-2 lists the one code change to each
+core module in each iteration, the changes Figures 3-13 to 3-24 show. Table T-3 records the work week by
+week. If asked "where is your iteration log?", this is it; the revision log (Form 2, item 7) is a
+different record, of what testing found and what was changed because of it.
 
 ---
 
