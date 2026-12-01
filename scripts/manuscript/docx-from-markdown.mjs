@@ -80,7 +80,7 @@ const caption = (text, style) => new Paragraph({
   children: runs(text),
 });
 
-function table(lines, keepWhole = true) {
+function table(lines, keepWhole = true, W = PRINTABLE_WIDTH_DXA) {
   const rows = lines.map((l) => l.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim()));
   if (rows.length < 2) return null;
   const head = rows[0]; const data = rows.slice(2); const n = head.length;
@@ -90,7 +90,7 @@ function table(lines, keepWhole = true) {
     return Math.sqrt(Math.max(8, (sum / (data.length + 1)) * 0.7 + max * 0.3));
   });
   const total = weight.reduce((a, b) => a + b, 0);
-  const widths = weight.map((w) => Math.round((w / total) * PRINTABLE_WIDTH_DXA));
+  const widths = weight.map((w) => Math.round((w / total) * W));
   // No column narrower than its longest word, so Word never splits a word ("Com mits",
   // "Requirement s"): about 130 twips a character at 10 pt, plus the cell's margins, counting
   // at most 12 characters (a longer word or a path wraps anyway). The width
@@ -104,7 +104,7 @@ function table(lines, keepWhole = true) {
   if (deficit > 0 && room >= deficit) {
     for (let i = 0; i < n; i++) widths[i] = widths[i] < min[i] ? min[i] : widths[i] - Math.round((slack[i] / room) * deficit);
   }
-  widths[n - 1] += PRINTABLE_WIDTH_DXA - widths.reduce((a, b) => a + b, 0);
+  widths[n - 1] += W - widths.reduce((a, b) => a + b, 0);
   const none = { style: BorderStyle.NONE, size: 0, color: 'auto' };
   const rule = (size, color) => ({ style: BorderStyle.SINGLE, size, color });
   // A table of up to 15 rows stays on one page with its caption; a longer one keeps at least its
@@ -121,7 +121,7 @@ function table(lines, keepWhole = true) {
     children: [new Paragraph({ keepNext: keep, spacing: { line: SINGLE, lineRule: LineRuleType.AUTO }, children: runs(t || '', TABLE_SIZE, header) })],
   });
   return new Table({
-    width: { size: PRINTABLE_WIDTH_DXA, type: WidthType.DXA },
+    width: { size: W, type: WidthType.DXA },
     // Fixed, so a word too long for its column (gen_random_uuid(), a long foreign key) wraps inside
     // it. Left to fit its contents, Word widened such columns past the margin: Appendix N's tables
     // ran off the page, their last column cut mid-word (seen 13 Oct 2026).
@@ -146,7 +146,7 @@ function image(file) {
  * Converts one Markdown file's text. `baseDir` resolves image links. Options: `firstHeadingPageBreak`
  * (start the file on a new page), `references` (hanging indent, left-aligned, as APA asks).
  */
-export function convert(md, { baseDir, firstHeadingPageBreak = true, references = false, onImage = null, keepTablesWhole = true } = {}) {
+export function convert(md, { baseDir, firstHeadingPageBreak = true, references = false, onImage = null, keepTablesWhole = true, tableWidth = PRINTABLE_WIDTH_DXA } = {}) {
   const out = []; let para = []; let tbl = []; let firstHeading = true;
   // The figure caption above an image names it; `onImage(file, caption)` may return a label to
   // print above the image (the copy-paste manuscript names each image's file that way).
@@ -173,7 +173,7 @@ export function convert(md, { baseDir, firstHeadingPageBreak = true, references 
   };
   const flushTable = () => {
     if (!tbl.length) return;
-    const t = table(tbl, keepTablesWhole); tbl = [];
+    const t = table(tbl, keepTablesWhole, tableWidth); tbl = [];
     if (t) out.push(t, new Paragraph({ spacing: { before: 0, after: 240 }, children: [] }));
   };
   for (const raw of md.split(/\r?\n/)) {

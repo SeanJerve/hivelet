@@ -17,7 +17,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { Document, Packer } from 'docx';
+import { Document, Packer, PageOrientation } from 'docx';
 import { convert, PAGE, FONT, BODY, HEADING_STYLES, CAPTION_STYLES } from './docx-from-markdown.mjs';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -28,11 +28,40 @@ const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'l
 // What each folder holds. `files` are copied from the repository ({ md } is converted to Word),
 // `text` files are written here, and `needs` is what only a person can supply. An item with no
 // needs is READY; with files and needs it is PARTLY; with needs and nothing else it is MISSING.
-const md = (from, as) => ({ md: from, as });
+const md = (from, as, opts) => ({ md: from, as, opts });
 const cp = (from, as) => ({ from, as });
 // A blank form from the FIC (the LMS), kept in the folder below, copied to the item that uses it.
 const FORMS = '_DEFENSE CHECKLIST/Forms from the FIC (blank)';
 const form = (name) => cp(`${FORMS}/${name}`, `${name.replace(/\.(docx|xlsx)$/, '')} (blank).${name.split('.').pop()}`);
+// The testing day's record sheets as each owner typed them into docs/TESTING_DAY/results/ from 30
+// September to 2 October 2026, one part a page, so the typed copy prints beside the paper sheets.
+const TESTING_DAY_PARTS = ['A_ADMIN_Lloyd.md', 'T_TENANTS_Vince.md', 'T_TABLE_11C.md', 'PR_PROSPECT_unassigned.md', 'P_PUBLIC_Kiel.md',
+  'N_NEW_TODAY_unassigned.md', 'C_TOGETHER_Kiel.md', 'O_OFFLINE_Sean.md', 'PF_TIMINGS_Eljohn.md', 'S_SECURITY_Sean.md', 'CO_BROWSERS_Eljohn.md'];
+const TESTING_DAY_COVER = `# Testing day record sheets, typed
+
+Hivelet: A Web-Based Apartment Management System for Fe Galang Da Silva Boarding House.
+
+The results of the testing day, 30 September 2026, as the team typed them from the record sheets
+into the project's repository, one file for each part of the test cases, from 30 September to 2
+October 2026. They are kept there so that the record is not lost with the paper. Each part names who
+filled it in, and any later correction is written into the part with its date and reason; the
+repository keeps every version as first saved.
+
+The test cases themselves, with the results as Chapter 4 reports them, are Appendix L.
+
+| Part | Cases | Filled in by |
+| :--- | :--- | :--- |
+| A. Landlady (administrator) | A-01 to A-36 | Lloyd |
+| T. Tenant tasks, and Table 11C computed from them | T-01 to T-18 | Vince |
+| PR. Prospective tenant | PR-01 to PR-09 | Not recorded on the day |
+| P. Public site | P-01 to P-08 | Kiel |
+| N. Changes shipped on 30 September | N-01 to N-03 | Automated results; the real phone not tried |
+| C. Simultaneous use | C-01 to C-08 | Kiel |
+| O. Offline, weak signal and installing | O-01 to O-12 | Sean |
+| PF. Performance timings | PF-01 to PF-10 | Eljohn |
+| S. Security | S-01 to S-12 | Sean |
+| CO. Browsers and devices | CO-01 to CO-06 | Eljohn |
+`;
 const ITEMS = [
   { no: '01', name: 'Manuscript, Chapters I to V', asks: 'Chapters I to V complete and on the Form 1 template, with the front matter, references and annexes.', who: 'Content Adviser',
     files: [cp('FINAL/CLAUDE MANUSCRIPT/CLAUDE MANUSCRIPT.docx', 'Hivelet manuscript (Abstract, Chapters 1 to 5, References, Appendices A to R).docx')],
@@ -52,8 +81,10 @@ const ITEMS = [
   { no: '07', name: 'Revision log', asks: 'Revisions after testing documented, and the revision log up to date.', who: 'Programming Adviser',
     files: [md('FINAL/FORM_2_EVIDENCE/REVISION_LOG.md', 'Revision log.docx'), md('FINAL/FORM_2_EVIDENCE/ITERATION_LOG.md', 'Iteration log.docx')] },
   { no: '08', name: 'Test plan and test results', asks: 'The test plan executed: at least 90% of cases pass, every critical defect logged and resolved.', who: 'Programming Adviser',
-    files: [md('FINAL/appendices/APPENDIX_L_TEST_CASES.md', 'Appendix L - Test cases and results (30 September 2026).docx'), md('docs/TESTING_DAY/results/RERUN_2026-11-04.md', 'Rerun of the 114 test cases (4 November 2026).docx')],
-    text: { 'Summary.txt': '82 of 83 test cases passed on 30 September 2026 (98.8%), above the 90% Form 2 asks for. No critical defect was found in any activity: 35 defects were found, 32 resolved and 3 accepted as low risk with the reason recorded (Chapter 4, Table 4-20). Table 4-12 gives the results by test level. On 4 November 2026, after the redesign, 77 of the 114 cases were run and passed (21 with wording the redesign changed), the other 37 need a person and were left for one, and none failed.\n' } },
+    files: [md('FINAL/appendices/APPENDIX_L_TEST_CASES.md', 'Appendix L - Test cases and results (30 September 2026).docx'),
+      md([{ text: TESTING_DAY_COVER }, ...TESTING_DAY_PARTS.map((f) => `docs/TESTING_DAY/results/${f}`)], 'Testing day record sheets, typed (30 September 2026).docx', { landscape: true }),
+      md('docs/TESTING_DAY/results/RERUN_2026-11-04.md', 'Rerun of the 114 test cases (4 November 2026).docx'), md('docs/TESTING_DAY/results/RERUN_2026-11-13.md', 'Rerun of the 114 test cases, completed (13 November 2026).docx')],
+    text: { 'Summary.txt': '82 of 83 test cases passed on 30 September 2026 (98.8%), above the 90% Form 2 asks for. No critical defect was found in any activity: 35 defects were found, 32 resolved and 3 accepted as low risk with the reason recorded (Chapter 4, Table 4-20). Table 4-12 gives the results by test level. After the redesign, from 4 to 13 November 2026, the 114 cases were run again: 99 passed (21 with wording the redesign changed), the 10 timings were taken, 5 could not be run, and none failed.\n' } },
   { no: '09', name: 'UAT sign-off', asks: 'User Acceptance Testing done and signed off by the client.', who: 'Programming Adviser',
     files: [cp('docs/FINAL MANUSCRIPT/UAT_SIGN_OFF_FORM.docx', 'UAT sign-off form (blank, to print).docx')],
     needs: ['The scan of the form signed by the landlady (P1): signed 12 November, kept outside the repository'] },
@@ -114,12 +145,23 @@ const EXTRA = [
 ];
 
 // ---------------------------------------------------------------------------------------------
-async function toDocx(from, to) {
-  const file = path.join(repo, from);
-  const children = convert(fs.readFileSync(file, 'utf8'), { baseDir: path.dirname(file), firstHeadingPageBreak: false, keepTablesWhole: false });
+// `from` is one Markdown file, or a list of them (and of { text } blocks) printed one after another,
+// each starting on a new page. `landscape` turns the pages for wide record sheets, with 1-inch margins
+// (the docx library turns the portrait size round itself).
+async function toDocx(from, to, { landscape = false } = {}) {
+  const page = landscape
+    ? { page: { size: { width: PAGE.width, height: PAGE.height, orientation: PageOrientation.LANDSCAPE }, margin: { top: 1440, bottom: 1440, left: 1440, right: 1440 } } }
+    : { page: { size: { width: PAGE.width, height: PAGE.height }, margin: { top: PAGE.top, bottom: PAGE.bottom, left: PAGE.left, right: PAGE.right } } };
+  const tableWidth = landscape ? PAGE.height - 2880 : undefined;
+  const sections = [from].flat().map((part) => {
+    const file = typeof part === 'string' ? path.join(repo, part) : null;
+    // An HTML comment (a generator's note) is not part of the record and would print as text.
+    const text = (file ? fs.readFileSync(file, 'utf8') : part.text).replace(/<!--[\s\S]*?-->/g, '');
+    return { properties: page, children: convert(text, { baseDir: file ? path.dirname(file) : repo, firstHeadingPageBreak: false, keepTablesWhole: false, tableWidth }) };
+  });
   const doc = new Document({
     styles: { default: { ...HEADING_STYLES, document: { run: { font: FONT, size: BODY } } }, paragraphStyles: CAPTION_STYLES },
-    sections: [{ properties: { page: { size: { width: PAGE.width, height: PAGE.height }, margin: { top: PAGE.top, bottom: PAGE.bottom, left: PAGE.left, right: PAGE.right } } }, children }],
+    sections,
   });
   fs.writeFileSync(to, await Packer.toBuffer(doc));
 }
@@ -132,7 +174,7 @@ async function fill(dir, item, label) {
   const written = [ABOUT];
   for (const f of item.files ?? []) {
     const to = path.join(dir, f.as);
-    if (f.md) await toDocx(f.md, to); else fs.copyFileSync(path.join(repo, f.from), to);
+    if (f.md) await toDocx(f.md, to, f.opts); else fs.copyFileSync(path.join(repo, f.from), to);
     written.push(f.as);
   }
   for (const [name, body] of Object.entries(item.text ?? {})) { fs.writeFileSync(path.join(dir, name), body); written.push(name); }
