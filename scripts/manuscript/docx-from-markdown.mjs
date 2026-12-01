@@ -61,7 +61,8 @@ const body = (text, o = {}) => new Paragraph({
 
 function heading(level, text, pageBreak) {
   const lv = [null, HeadingLevel.HEADING_1, HeadingLevel.HEADING_2, HeadingLevel.HEADING_3, HeadingLevel.HEADING_4][level];
-  return new Paragraph({ heading: lv, pageBreakBefore: !!pageBreak, children: [new TextRun({ text, font: FONT })] });
+  // keepNext: a heading never ends a page alone (seen in the iteration log, 1 Dec 2026).
+  return new Paragraph({ heading: lv, keepNext: true, pageBreakBefore: !!pageBreak, children: [new TextRun({ text, font: FONT })] });
 }
 
 /**
@@ -79,7 +80,7 @@ const caption = (text, style) => new Paragraph({
   children: runs(text),
 });
 
-function table(lines) {
+function table(lines, keepWhole = true) {
   const rows = lines.map((l) => l.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim()));
   if (rows.length < 2) return null;
   const head = rows[0]; const data = rows.slice(2); const n = head.length;
@@ -90,13 +91,28 @@ function table(lines) {
   });
   const total = weight.reduce((a, b) => a + b, 0);
   const widths = weight.map((w) => Math.round((w / total) * PRINTABLE_WIDTH_DXA));
+  // No column narrower than its longest word, so Word never splits a word ("Com mits",
+  // "Requirement s"): about 130 twips a character at 10 pt, plus the cell's margins, counting
+  // at most 12 characters (a longer word or a path wraps anyway). The width
+  // is taken from the columns with room to spare, in proportion to that room.
+  const longest = head.map((h, c) => Math.max(...[h, ...data.map((r) => r[c] || '')]
+    .flatMap((t) => t.replace(/\*\*/g, '').split(/\s+/)).map((w) => Math.min(w.length, 12))));
+  const min = longest.map((l) => l * 130 + 260);
+  const deficit = widths.reduce((a, w, i) => a + Math.max(0, min[i] - w), 0);
+  const slack = widths.map((w, i) => Math.max(0, w - min[i]));
+  const room = slack.reduce((a, b) => a + b, 0);
+  if (deficit > 0 && room >= deficit) {
+    for (let i = 0; i < n; i++) widths[i] = widths[i] < min[i] ? min[i] : widths[i] - Math.round((slack[i] / room) * deficit);
+  }
   widths[n - 1] += PRINTABLE_WIDTH_DXA - widths.reduce((a, b) => a + b, 0);
   const none = { style: BorderStyle.NONE, size: 0, color: 'auto' };
   const rule = (size, color) => ({ style: BorderStyle.SINGLE, size, color });
   // A table of up to 15 rows stays on one page with its caption; a longer one keeps at least its
   // header and first row with it. The caption already keeps with the table (keepNext). Seen 13 Oct
   // 2026: Tables 3-1, 4-5, 4-8, 4-9, 4-11, 4-12, 4-18 and 4-22 began with one row at a page foot.
-  const keepAll = data.length <= 15;
+  // keepWhole false (the defense folder's documents): only the header and first row are kept with
+  // what comes before, and a tall row may break, so a table never leaves half a page empty.
+  const keepAll = keepWhole && data.length <= 15;
   const cell = (t, i, header, last, keep) => new TableCell({
     width: { size: widths[i], type: WidthType.DXA },
     shading: header ? { fill: 'F2F2F2' } : undefined,
@@ -113,7 +129,7 @@ function table(lines) {
     columnWidths: widths,
     rows: [
       new TableRow({ tableHeader: true, cantSplit: true, children: head.map((t, i) => cell(t, i, true, false, true)) }),
-      ...data.map((r, ri) => new TableRow({ cantSplit: true, children: head.map((_, i) => cell(r[i], i, false, ri === data.length - 1, keepAll ? ri < data.length - 1 : ri === 0)) })),
+      ...data.map((r, ri) => new TableRow({ cantSplit: keepWhole, children: head.map((_, i) => cell(r[i], i, false, ri === data.length - 1, keepAll ? ri < data.length - 1 : ri === 0)) })),
     ],
   });
 }
@@ -130,7 +146,7 @@ function image(file) {
  * Converts one Markdown file's text. `baseDir` resolves image links. Options: `firstHeadingPageBreak`
  * (start the file on a new page), `references` (hanging indent, left-aligned, as APA asks).
  */
-export function convert(md, { baseDir, firstHeadingPageBreak = true, references = false, onImage = null } = {}) {
+export function convert(md, { baseDir, firstHeadingPageBreak = true, references = false, onImage = null, keepTablesWhole = true } = {}) {
   const out = []; let para = []; let tbl = []; let firstHeading = true;
   // The figure caption above an image names it; `onImage(file, caption)` may return a label to
   // print above the image (the copy-paste manuscript names each image's file that way).
@@ -157,7 +173,7 @@ export function convert(md, { baseDir, firstHeadingPageBreak = true, references 
   };
   const flushTable = () => {
     if (!tbl.length) return;
-    const t = table(tbl); tbl = [];
+    const t = table(tbl, keepTablesWhole); tbl = [];
     if (t) out.push(t, new Paragraph({ spacing: { before: 0, after: 240 }, children: [] }));
   };
   for (const raw of md.split(/\r?\n/)) {
