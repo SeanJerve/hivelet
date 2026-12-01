@@ -908,7 +908,7 @@ plan.
 | Side | Requirement | Used in testing |
 | :--- | :--- | :--- |
 | Landlady | A current web browser on a computer, and an internet connection | The researchers' Acer Nitro V15 laptops on Windows 11 with Chrome, Edge and Firefox (Table 11), one of which the landlady used |
-| Tenants and visitors | A current web browser (Chrome, Edge, Firefox or Safari) on a phone or computer, and an internet connection | Infinix GT20 with Android and Chrome; iPhone 15 and iPhone 13 with Safari; the three tenants' own phones, models not recorded |
+| Tenants and visitors | A current web browser (Chrome, Edge, Firefox or Safari) on a phone or computer, and an internet connection | Infinix GT20 with Android and Chrome; iPhone 15 and iPhone 13 with Safari; the tenants' own phones, models not recorded |
 | Hosting | Vercel (application), Supabase (PostgreSQL database), Adyen test account with GCash (optional online payment; not live, takes no real money) | Vercel; PostgreSQL 17.6 on Supabase; Adyen Web Drop-in 6.44 and API Library 32.0 (Table 7) |
 | Administration | A computer that can run Node.js, used only for backups and verification runs | Node.js 22 on the researchers' Windows 11 computer |
 
