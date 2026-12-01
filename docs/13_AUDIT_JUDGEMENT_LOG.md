@@ -786,7 +786,7 @@ counting.
 **Why every check passed.** `check:ledger`'s BR-026 test proves no two profiles
 share an email or a phone. The duplicates carry their own fabricated email,
 derived from the corrupted name -
-`mireel.fatima.parcareyinv5223@gmail.com` - and their own phone number. **The
+an address built from the misspelt name (removed 1 Dec 2026) - and their own phone number. **The
 duplication is by PERSON; the check was looking at IDENTIFIERS.** A uniqueness
 constraint cannot see a second record for the same human being.
 

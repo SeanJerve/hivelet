@@ -33,7 +33,7 @@
 -- bill, no payment, no ticket. They carry their own fabricated email, derived
 -- from the corrupted name -
 --
---     mireel.fatima.parcareyinv5223@gmail.com
+--     an address built from the misspelt name (removed 1 Dec 2026)
 --
 -- - and their own phone number, different from the real person's. Which is why
 -- `check:ledger`'s BR-026 duplicate test passes: the duplication is by PERSON,
