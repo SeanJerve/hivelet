@@ -31,7 +31,8 @@ are let to the boarding house's tenants.
 
 ### 4.1.1 Existing Practices and Identified Problems
 
-Before the system, the landlady kept a spreadsheet workbook with two sheets, a Monthly Income Report and
+The landlady's practices were analyzed through interviews, observation and a review of her workbook
+(Section 3.2.1, Table 3-4). Before the system, she kept a spreadsheet workbook with two sheets, a Monthly Income Report and
 a Monthly Expenses Report, on a USB flash drive, together with a paper invoice book. Rent was
 collected in cash on site, and repair requests arrived by messaging application or in person. Table 5
 compares each practice with the problem it caused. Inquiries arrived much as Pernate et al. (2025)
@@ -39,12 +40,12 @@ found for boarding houses in Ormoc City, through social media and word of mouth,
 
 **Table 5.** Existing practices and identified problems
 
-| Area | Existing practice | Problem identified |
-| :--- | :--- | :--- |
-| Tenant management | Tenant details kept in the income sheet and in the landlady's memory | No single record of who lives in which unit, since when, or how many occupants |
-| Financial tracking | Income and expense sheets typed by hand; invoices written in a paper book | Totals depend on manual arithmetic; nothing checks an invoice number against the book; one file on a USB flash drive is the only copy |
-| Communication | Requests sent by messaging application or said in person | Requests are not recorded, so there is no way to follow a request to completion |
-| Booking | Inquiries arrived through Facebook, referrals from other people, contact and text messages, or walk-ins in person | No record of inquiries or which unit an inquiry was about |
+| Area | Existing practice | Problem identified | How it was found |
+| :--- | :--- | :--- | :--- |
+| Tenant management | Tenant details kept in the income sheet and in the landlady's memory | No single record of who lives in which unit, since when, or how many occupants | Interview (Table 3-4); workbook review: 402 of 937 income rows had no anniversary date and no deposit |
+| Financial tracking | Income and expense sheets typed by hand; invoices written in a paper book | Totals depend on manual arithmetic; nothing checks an invoice number against the book; one file on a USB flash drive is the only copy | Interview (Table 3-4); workbook review: five invoice numbers each used for two different payments |
+| Communication | Requests sent by messaging application or said in person | Requests are not recorded, so there is no way to follow a request to completion | Interview (Table 3-4) |
+| Booking | Inquiries arrived through Facebook, referrals from other people, contact and text messages, or walk-ins in person | No record of inquiries or which unit an inquiry was about | Interview (Table 3-4) |
 
 Figure 4 follows each area through the hands that touched it. Every path ends in a record kept apart
 from the others, or in no record at all, which is where each problem in Table 5 begins.
@@ -53,7 +54,7 @@ from the others, or in no record at all, which is where each problem in Table 5 
 
 ![The landlady's process before the system](figures/figure-4-current-process.png)
 
-The strongest evidence came from the landlady's own records. Transferring her workbook into the system
+The strongest evidence of these problems came from the landlady's own records: transferring her workbook into the system
 (937 income rows and 1,327 expense allocations, from January 2024 to July 2026) exposed problems the
 spreadsheet had hidden. **402 of
 the 937 income rows (43%)** had no anniversary date and no deposit, and **five invoice numbers** were
@@ -64,7 +65,7 @@ al., 2024).
 
 ### 4.1.2 System Requirements
 
-The analysis produced **44 functional requirements** and **49 business rules**, each traced in a
+The analysis of these practices produced **44 functional requirements** and **49 business rules**, each traced in a
 traceability matrix to the part of the system that implements it. Graded against the code early in the first iteration, 25 of the 44 were implemented as worded.
 Graded again by the same criteria against the final system, on 13 November 2026, 33 are implemented
 as worded, 9 in part and 2 not as worded (Appendix M, Table M-32). What those two describe, the

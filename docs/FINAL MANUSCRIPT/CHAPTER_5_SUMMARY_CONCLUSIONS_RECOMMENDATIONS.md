@@ -20,8 +20,8 @@ developed and evaluated Hivelet, a web-based apartment management system deliver
 Web Application, for the Fe Galang Da Silva Boarding House, a 33-unit property in Legazpi City. The
 results are summarized below in the order of the specific objectives.
 
-1. **The existing practices were analyzed.** The landlady kept a two-sheet workbook on a USB flash
-   drive and a paper invoice book, collected rent in cash, and received requests by message or in
+1. **The existing practices were analyzed**, through interviews with the landlady, observation and a
+   review of her workbook. She kept a two-sheet workbook on a USB flash drive and a paper invoice book, collected rent in cash, and received requests by message or in
    person. Transferring her records, 937 income rows and 1,327 expense allocations, showed that 43%
    of the income rows lacked an anniversary date and deposit and that five invoice numbers had each
    been used for two payments. The analysis produced 44 functional requirements and 49 business
