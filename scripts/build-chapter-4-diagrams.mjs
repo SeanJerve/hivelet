@@ -633,7 +633,8 @@ function framework() {
 
 // ---------------------------------------------------------------------------------------------
 // Appendix C. Gantt chart of the first build and the three iterations as they ran (Appendix M,
-// Table M-19): every phase of Section 3.2 in each iteration, the Module 01 gap, and the dated
+// Table M-19): every phase of Section 3.2 in each iteration, the gap for the course's system design
+// documents (IT 124 Learning Module 01), and the dated
 // events Chapter 4 reports.
 // ---------------------------------------------------------------------------------------------
 function gantt() {
@@ -658,7 +659,8 @@ function gantt() {
     s += T((X(...a) + X(...b)) / 2, 97, name, { size: 14, weight: 'bold' });
   }
   s += rect(X(8, 29), 80, X(9, 11) - X(8, 29), 34, { sw: 1.2, dash: '5 4' });
-  s += T((X(8, 29) + X(9, 11)) / 2, 97, 'Module 01', { size: 12.5, fill: MUTED });
+  s += T((X(8, 29) + X(9, 11)) / 2, 91, 'System design', { size: 11, fill: MUTED });
+  s += T((X(8, 29) + X(9, 11)) / 2, 105, 'documents', { size: 11, fill: MUTED });
   // One row per phase; a bar in every iteration the phase ran in. The numbers index `it`.
   const rows = [
     ['Requirements', [2, 3]], ['Design', [2, 3]], ['Development', [1, 2, 3]],

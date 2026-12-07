@@ -1211,7 +1211,9 @@ and control. The paper's theory base. **Where:** Section 2.1.2; Figure 2-1.
 **Measured quality.** What the tests showed for each sub-characteristic. **Where:** Section 3.3;
 Table 4-18.
 
-**Module 01.** The documents submitted between the first build and Iteration 1; 22 errors in them
+**System design documents (IT 124 Learning Module 01).** The course deliverable *System Design
+Refinement*: architecture, database, data flow and screen designs, submitted between the first
+build and Iteration 1, when no code was written; 22 errors in them
 were corrected. **Where:** App. C; App. M, Table M-19.
 
 **Needfinding.** Learning what users need by interviewing and watching them. **Where:** Section 3.2.1.

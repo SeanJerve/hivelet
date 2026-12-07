@@ -32,7 +32,8 @@ income and expense ledgers, repairs, inquiries, notifications, the audit trail a
 application, and transferred the landlady's records from her workbook.
 
 From 29 August to 11 September there were no commits. These two weeks were spent preparing and
-submitting Module 01.
+submitting the system design documents the course required (IT 124 Learning Module 01, System
+Design Refinement).
 
 ## Iteration 1 (12 September to 31 October 2026)
 
@@ -116,7 +117,7 @@ Both are Very High Quality (Table 4-17).
 | 10 to 16 Aug | First build | 0 | No commits | Git history |
 | 17 to 23 Aug | First build | 20 | The database schema with roles and row-level security. The payment form and payment history. The tenant portal. The Adyen GCash checkout first connected. A page for each kind of unit | Git history |
 | 24 to 28 Aug | First build | 37 | On-site cash payments applied to tenant bills. Notifications and the live inquiry conversation. Two-way messages on repairs. The landlady's records transferred: 937 income rows and 1,327 expense allocations. The spreadsheet view of Monthly Income. The audit trail and the installable web application | Appendix I; Table M-19 |
-| 29 Aug to 11 Sep | Between the first build and Iteration 1 | 0 | Module 01 prepared and submitted | Git history |
+| 29 Aug to 11 Sep | Between the first build and Iteration 1 | 0 | No code written: the system design documents the course required (IT 124 Learning Module 01, System Design Refinement) prepared and submitted | Git history |
 | 12 to 20 Sep | Iteration 1 | 679 | The system and its documents checked against each other: 22 recorded errors in the submitted documents and 15 defects in behavior, all corrected. Seven automated check suites. The landlady's answers of 13, 17 and 19 to 20 September. The business rule register rebuilt, 49 rules. Figures 3-13, 3-14 and 3-15 (14 September) | Table M-19; revision log |
 | 21 to 27 Sep | Iteration 1 | 310 | The landlady's review on a phone (23 September). On Vercel from 24 September. Adyen with GCash working end to end in Adyen's test environment, with no real money (26 September). The screen-versus-database audit (26 September, six defects, all fixed the same day). Development reviews (26 to 28 September). Figure 3-17 (26 September) | Section 4.3.3; Tables 4-9, 4-19 and M-19 |
 | 28 Sep to 4 Oct | Iteration 1 | 420 | The audit's second pass and 20 suites (29 September). Tenant accounts prepared (29 September). The testing day (30 September): 82 of 83 test cases passed. Acknowledgement receipts (1 October). Offline reading, Figure 3-18 (2 October). A security review with 12 findings (2 October). The technical evaluators' review (3 October). The first round of the survey (30 September to 4 October) | Sections 4.3.7 and 4.4; Tables 4-20 and M-1 |

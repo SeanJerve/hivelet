@@ -1886,7 +1886,8 @@ supervised. Also marked **[TO DO: scan them in]**.
 **Appendix C. Gantt Chart.** Figure C-1, the development schedule from July to October 2026, taken
 from the project's version history. A **Gantt chart** shows each activity as a bar along a timeline. It
 shows the first build, the two iterations, the six dated events, and a dashed
-block for the Module 01 documents between the first build and Iteration 1. It is there to show the
+block for the system design documents the course required (IT 124 Learning Module 01) between
+the first build and Iteration 1. It is there to show the
 Agile schedule as it really ran.
 
 **Appendix D. Context Diagram.** The same image as Figure 3-2, placed here as the full-page version.
