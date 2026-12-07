@@ -91,7 +91,7 @@ def commits(w=1620, h=470):
         o.append(f'<text x="{x0 + 18:.0f}" y="46" font-family="Sora" font-weight="600" font-size="26" fill="{col}">{name}</text>')
         o.append(f'<text x="{x0 + 18:.0f}" y="80" font-size="21" fill="#45524a">{sub}</text>')
     gx = X(D('2026-08-29')); gm = gx + (X(D('2026-09-12')) - gx) / 2
-    o.append(f'<text x="{gm:.0f}" y="46" text-anchor="middle" font-size="18" font-style="italic" fill="#5d6962">Module 01</text>'
+    o.append(f'<text x="{gm:.0f}" y="46" text-anchor="middle" font-size="18" font-style="italic" fill="#5d6962">System design</text>'
              f'<text x="{gm:.0f}" y="70" text-anchor="middle" font-size="18" font-style="italic" fill="#5d6962">documents</text>')
     for v in (0, 200, 400, 600):
         o.append(f'<line x1="{L}" x2="{w - R}" y1="{Y(v):.0f}" y2="{Y(v):.0f}" stroke="rgba(16,23,19,.1)"/>'

@@ -112,7 +112,7 @@
   <h2><span class="cue">1</span> Analyze the existing practices</h2>
   <div class="flow">
     <div class="tile"><h3>Method</h3><p>Interviews, observation, her workbook; questions she answered (3.2.1, Table 3-4)</p></div><div class="ar">&rsaquo;</div>
-    <div class="tile"><h3>Result</h3><p>Four areas (Table 4-1); 402 of 937; 5 invoice numbers; 44 requirements, 49 rules</p></div><div class="ar">&rsaquo;</div>
+    <div class="tile"><h3>Result</h3><p>Four areas (Table 4-1); 402 of 937 income-sheet payment rows with no anniversary date or deposit; 5 invoice numbers each on two payments; 44 requirements, 49 rules</p></div><div class="ar">&rsaquo;</div>
     <div class="tile brand"><h3 style="color:#fff">Conclusion</h3><p>Achieved: every gap traced to a requirement and a module (Table 4-2)</p></div>
   </div>
   <h2><span class="cue">2</span> Develop the six features</h2>
@@ -145,7 +145,7 @@
 <section class="chapter">
   <div class="kicker"><span class="n">A4</span>The timeline</div>
   <h1>What Happened, and When</h1>
-  <p class="lead">Each bar is one week of commits; a commit is one saved change to the code. The same counts as Figure 3-10.</p>
+  <p class="lead">Each bar is one week of commits; a commit is one saved change to the code. The same counts as Figure 3-9.</p>
   <div class="chart">{{commits}}</div>
   <div class="facts">
     <div class="fact"><div class="v">95</div><div class="d"><b>First build</b>, 24 July to 28 August<span>A working system, and her records transferred.</span></div></div>
@@ -157,7 +157,7 @@
     <tr><th style="width:24%">Date</th><th>What happened</th></tr>
     <tr><td>Before July</td><td>Interviews and the first design, for the proposal</td></tr>
     <tr><td>24 Jul to 28 Aug</td><td>First build; on 24 to 28 Aug her 937 income rows and 1,327 expense allocations were transferred</td></tr>
-    <tr><td>29 Aug to 11 Sep</td><td>Module 01 documents prepared and submitted (no commits)</td></tr>
+    <tr><td>29 Aug to 11 Sep</td><td>No code written: the system design documents the course required (IT 124 Learning Module 01, <i>System Design Refinement</i>: architecture, database, data flow and screen designs) were prepared and submitted</td></tr>
     <tr><td>12 to 14 Sep</td><td>System and documents checked against each other: 22 errors in the documents and 15 defects in behaviour corrected</td></tr>
     <tr><td>13 to 20 Sep</td><td>The landlady answered the open questions; 49 business rules rebuilt</td></tr>
     <tr><td>23 Sep</td><td>The landlady reviewed the screens on her phone (4 changes)</td></tr>
@@ -194,6 +194,7 @@
     <li>Chapter 2: the related studies, the gap, the framework</li>
     <li>Chapter 3: the method, testing and evaluation procedure, ethics</li>
     <li>Chapter 4: the results for each objective, and deployment</li>
+    <li><b>New:</b> the 4.1 evidence shown (B4a), every requirement and rule listed (B4b), and every test number explained (B6a)</li>
     <li>Chapter 5: the conclusions and the eight recommendations</li>
   </ul>
 </section>
@@ -288,20 +289,182 @@
   <div class="remember"><span class="t">In one sentence</span><p>Each of her four areas kept its own record, or none, and her own data proved it.</p></div>
   <h2>Table 4-1. The four areas before Hivelet</h2>
   <div class="grid g2">
-    <div class="tile"><div class="ico">{{i:users}}</div><h3>Tenant management</h3><p><b>Before:</b> details in the income sheet and her memory.<br><b>Problem:</b> no single record of who lives where, since when, how many.<br><b>Evidence:</b> 402 of 937 rows with no anniversary date and no deposit.</p></div>
-    <div class="tile"><div class="ico">{{i:wallet}}</div><h3>Financial tracking</h3><p><b>Before:</b> sheets typed by hand; paper invoice book; one USB file.<br><b>Problem:</b> manual totals; no invoice check; one copy only.<br><b>Evidence:</b> 5 invoice numbers each used twice.</p></div>
-    <div class="tile"><div class="ico">{{i:wrench}}</div><h3>Communication</h3><p><b>Before:</b> requests by messaging app or in person.<br><b>Problem:</b> not recorded; cannot be followed to the end.<br><b>Evidence:</b> interview.</p></div>
-    <div class="tile"><div class="ico">{{i:cal}}</div><h3>Booking</h3><p><b>Before:</b> Facebook, referrals, texts, walk-ins.<br><b>Problem:</b> no record of inquiries or which unit.<br><b>Evidence:</b> interview.</p></div>
+    <div class="tile"><div class="ico">{{i:users}}</div><h3>Tenant management</h3><p><b>Before:</b> details in the income sheet and her memory.<br><b>Problem:</b> no single record of who lives where, since when, how many.<br><b>Evidence:</b> of the 937 payment rows in her income sheet, 402 had the Anniversary Date and Deposit columns empty (page B4a).</p></div>
+    <div class="tile"><div class="ico">{{i:wallet}}</div><h3>Financial tracking</h3><p><b>Before:</b> sheets typed by hand; paper invoice book; one USB file.<br><b>Problem:</b> manual totals; no invoice check; one copy only.<br><b>Evidence:</b> five invoice numbers from her paper book each written on two different payment rows (page B4a).</p></div>
+    <div class="tile"><div class="ico">{{i:wrench}}</div><h3>Communication</h3><p><b>Before:</b> requests by messaging app or in person.<br><b>Problem:</b> not recorded; cannot be followed to the end.<br><b>Evidence:</b> her interview answers (3.2.1, Table 3-4).</p></div>
+    <div class="tile"><div class="ico">{{i:cal}}</div><h3>Booking</h3><p><b>Before:</b> Facebook, referrals, texts, walk-ins.<br><b>Problem:</b> no record of inquiries or which unit.<br><b>Evidence:</b> her interview answers (3.2.1, Table 3-4).</p></div>
   </div>
   <h2>4.1.2 The requirements</h2>
   <div class="facts">
     <div class="fact"><div class="v">44</div><div class="d">functional requirements<span>On 13 November: 33 as worded, 9 in part, 2 not as worded. 25 were as worded in September.</span></div></div>
-    <div class="fact"><div class="v">49</div><div class="d">business rules, each with its evidence<span>Rebuilt after the landlady answered the open questions, 13 to 20 September.</span></div></div>
+    <div class="fact"><div class="v">49</div><div class="d">business rules, each with its evidence<span>Not listed in full in the paper; all 49 are on page B4b. Rebuilt after the landlady answered the open questions, 13 to 20 September.</span></div></div>
     <div class="fact"><div class="v">10</div><div class="d">non-functional requirements<span>One per ISO/IEC 25010 characteristic, plus auditability and exportability.</span></div></div>
     <div class="fact"><div class="v">7</div><div class="d">gaps, each traced to a requirement and a module (Table 4-2)</div></div>
   </div>
   <figure><img src="{{fig:figure-4-current-process.png|1200}}" alt="Process before"><figcaption><b>Figure 4-1. The landlady&rsquo;s process before the system:</b> every path ends in a separate record, or none.</figcaption></figure>
 </section>
+
+<section class="chapter">
+  <div class="kicker"><span class="n">B4a</span>Chapter 4.1, the evidence</div>
+  <h1>Objective 1: The Evidence, Shown</h1>
+  <div class="remember"><span class="t">Say it this way</span><p>&ldquo;When we moved her income sheet into the database, <b>402 of its 937 payment rows</b> had the <b>Anniversary Date</b> and <b>Deposit</b> columns empty, and <b>five invoice numbers</b> from her paper book were each written on <b>two different payment rows</b>.&rdquo;</p></div>
+
+  <h2>Is each item in the manuscript?</h2>
+  <table>
+    <tr><th style="width:30%">Item</th><th style="width:12%">In the paper?</th><th>Where</th></tr>
+    <tr><td>402 of 937 rows, no anniversary date and no deposit</td><td><span class="tag y">Yes, as a sentence</span></td><td>4.1.1, the paragraph after Figure 4-1; again in 5.1, item 1. <b>The rows themselves are not shown in the paper</b>; they are shown on this page.</td></tr>
+    <tr><td>Five invoice numbers each used twice</td><td><span class="tag y">Yes, as a sentence</span></td><td>4.1.1 (same paragraph); Table 4-8, &ldquo;5 receipt anomalies reported for the landlady&rdquo;. <b>The five numbers are not listed in the paper</b>; they are listed below.</td></tr>
+    <tr><td>The interviews</td><td><span class="tag p">In part</span></td><td>3.2.1 and Table 3-4 (the questions, the dates, what each answer settled). <b>No appendix holds an interview guide or notes</b>, and Appendix A (letter of request) is still a TO DO.</td></tr>
+    <tr><td>The 44 functional requirements</td><td><span class="tag y">Yes, in full</span></td><td>Appendix M, <b>Table M-32</b> (each graded in September and on 13 November). Listed again in B4b.</td></tr>
+    <tr><td>The 49 business rules</td><td><span class="tag n">Not in full</span></td><td>Only some are cited (Table 4-6, the worked examples; Appendix N). The full register is the team&rsquo;s <code>docs/02_BUSINESS_RULES.md</code>. All 49, with evidence, are in B4b.</td></tr>
+    <tr><td>The 10 non-functional requirements</td><td><span class="tag y">Yes, in full</span></td><td><b>Table 4-3</b>, in 4.1.2. Listed again in B4b.</td></tr>
+    <tr><td>The 7 gaps, each traced to a requirement and a module</td><td><span class="tag y">Yes, in full</span></td><td><b>Table 4-2</b>, in 4.1.2. Listed again in B4b.</td></tr>
+  </table>
+
+  <h2>1. &ldquo;402 of 937 rows&rdquo;: rows of what?</h2>
+  <p><b>Her Monthly Income sheet has one row per payment</b>: which unit paid, when, the invoice number, the rent and water. From January 2024 to July 2026 there were <b>937 such rows</b>. Each row also has two columns about the tenant: <b>Anniv Date</b> (column 11, the day of the month the tenant&rsquo;s rent period starts) and <b>Deposit</b> (column 12, the advance paid at move-in).</p>
+  <table class="sheet">
+    <tr><th>1<br>Rm #</th><th>2<br>Date Paid</th><th>3<br>Contact + Invoice #</th><th>4<br>Rent For</th><th>5<br>Rent Amount</th><th>6<br>50% Share</th><th>7<br>Occupants</th><th>8<br>Water</th><th>10<br>Remitted</th><th class="hl">11<br>Anniv Date</th><th class="hl">12<br>Deposit</th></tr>
+    <tr><td>unit</td><td>date</td><td>name, INV#</td><td>period</td><td>&#8369;</td><td>&#8369;</td><td>n</td><td>&#8369;</td><td>&#8369;</td><td class="hl">(empty)</td><td class="hl">(empty)</td></tr>
+  </table>
+  <p style="font-size:10pt;color:var(--faint);margin-top:-8px">The column layout of her sheet (Section 4.2.4 and the Monthly Income layout). Column 9, the garbage fee, was removed on 30 September. The second row shows what 402 rows looked like; it is a layout, not her data.</p>
+  <div class="facts">
+    <div class="fact"><div class="v">937</div><div class="d">payment rows in her income sheet<span>January 2024 to July 2026, moved into the system 24 to 28 August 2026.</span></div></div>
+    <div class="fact"><div class="v">402</div><div class="d">of them with <b>both</b> columns 11 and 12 empty<span>402 &divide; 937 = 43%. For those payments her sheet does not say when the tenant&rsquo;s month starts or what deposit was paid. That lived only in her memory: the &ldquo;no single record of who lives where, since when&rdquo; of Table 4-1.</span></div></div>
+  </div>
+  <p><b>The proof is still in the system.</b> The ledger check reads the live records on every run and counts these rows. Its output on 7 December 2026, read-only (names removed):</p>
+  <div class="term"><span class="hd">check:ledger &mdash; 970 live income rows</span>
+<span class="ok">  OK</span>    no unrecorded anomaly in 970 income rows
+<span class="hd">  INCOME REPORT, Anniv Date + Deposit &mdash; 402 of 970 rows blank (41%):</span>
+    354 carry no tenant at all - nothing to resolve with
+    48 name a room/tenant pair that matches no tenancy
+    568 resolve, and are filled</div>
+  <div class="call warn"><span class="t">Why 970 and 41% here, and 937 and 43% in the paper</span><p>She has recorded 33 more payments since the transfer, all with a tenancy, so they all fill. The <b>402 empty rows are all from the 937 transferred</b>: 937 &minus; 402 = 535 filled, plus 33 new = 568. Of the 402, <b>354</b> name no tenant the system can link, and <b>48</b> name a unit and tenant that match no tenancy. The paper&rsquo;s 937 and 43% stand.</p></div>
+
+  <h2>2. &ldquo;Five invoice numbers each used twice&rdquo;: of what?</h2>
+  <p><b>Invoice numbers from her paper invoice book.</b> Each payment row carries the number of the invoice she wrote for it, and one invoice should belong to one payment. Five numbers each appear on <b>two different payment rows</b>. The ledger check lists all five on every run (Table 4-8, &ldquo;5 receipt anomalies&rdquo;); they are not corrected, because only her invoice book can say which row is right.</p>
+  <table>
+    <tr><th style="width:13%">Invoice</th><th style="width:15%">Unit(s)</th><th>The two rows that carry it</th></tr>
+    <tr><td class="n">INV#4726</td><td>1b</td><td>Paid 28 Jun 2024 and 26 Jul 2024: the same tenant, two real consecutive months. Unused number 4743 sits exactly where the second belongs.</td></tr>
+    <tr><td class="n">INV#4772</td><td>2f</td><td>Paid 2 Sep 2024 and 25 Sep 2024: the same tenant, two consecutive months. Unused number 4779 sits between them.</td></tr>
+    <tr><td class="n">INV#4774</td><td>3g and 3f</td><td>One payment of &#8369;6,500 for the same tenant and period, filed under 3g (correct) and again under 3f (a unit with a different tenant and rate).</td></tr>
+    <tr><td class="n"><b>INV#4813</b></td><td><b>2a and 3a</b></td><td><b>Two different tenants on the same day</b> (&#8369;8,000 and &#8369;9,000). This is the &ldquo;once for two tenants on the same day&rdquo; in 4.1.1. Unused number 4812 sits right before it.</td></tr>
+    <tr><td class="n">INV#5165</td><td>1a</td><td>Paid 27 Apr 2026 and 2 Jun 2026: the same tenant, two consecutive months. Unused number 5189 sits where the second belongs.</td></tr>
+  </table>
+  <div class="call key"><span class="t">Why it matters</span><p>Nothing in a spreadsheet checks an invoice number against the book. Hivelet now refuses a second receipt with the same number for the same unit and month (walkthrough step 19, passed).</p></div>
+
+  <h2>3. Where is the proof of the interview?</h2>
+  <p><b>In the paper:</b> Section 3.2.1 says the needs were gathered before July 2026, for the proposal, through interviews with the landlady, observation and a review of her workbook. <b>Table 3-4</b> lists the follow-up questions put to her, in person and in writing, with dates and what each answer settled:</p>
+  <table>
+    <tr><th style="width:22%">When</th><th>Question</th><th>What it settled</th></tr>
+    <tr><td>Before July 2026</td><td>How are the records kept, rent collected, requests and inquiries received?</td><td>Workbook on a USB drive, cash, messages or in person (Table 4-1)</td></tr>
+    <tr><td>13 Sep 2026</td><td>How many units? A grace period? Automatic rent increase? Must a tenant have an email?</td><td>33 units; no grace period; rates set by hand; no email needed</td></tr>
+    <tr><td>17, 19, 20 Sep 2026</td><td>Is the advance the deposit? Rent and water separate? Each unit&rsquo;s rate?</td><td>Yes; one bill; a rate for each of the 33 units</td></tr>
+    <tr><td>1 Oct 2026</td><td>A payment with no invoice number?</td><td>An acknowledgement receipt</td></tr>
+  </table>
+  <p><b>Her own words</b>, from her written answers kept with the team&rsquo;s business rule register:</p>
+  <div class="qa"><div class="q">On when rent is late (17 September)</div><div class="a">&ldquo;The word &mdash; or the situation &mdash; of it being late is a day after the due date. But then again there is a one week grace period for the tenant to pay the rent.&rdquo; <span class="src">BR-011, BR-012</span><br><b>Know this one:</b> the bill is overdue the day after its due date, so the system has <b>no grace period</b>; the &ldquo;one week&rdquo; is how long she waits before following a tenant up, not a change to when the bill is late.</div></div>
+  <div class="qa"><div class="q">On water for Linda&rsquo;s units (20 September)</div><div class="a">&ldquo;yes, water will be 600 since its 200 per head&rdquo; <span class="src">BR-040</span></div></div>
+  <div class="call warn"><span class="t">If the panel asks for the interview itself</span><p>Say: &ldquo;The interviews were done for the proposal, before July. The questions we put to her afterward are in Table 3-4 with their dates, and every requirement they produced is traced in Table M-32.&rdquo; The paper has no interview guide or transcript in its appendices.</p></div>
+</section>
+
+<section class="chapter">
+  <div class="kicker"><span class="n">B4b</span>Chapter 4.1, the lists</div>
+  <h1>The Requirements and Rules, in Full</h1>
+  <div class="facts">
+    <div class="fact"><div class="v">7</div><div class="d">gaps<span>Table 4-2. Each problem found, the requirement it became, and the module that meets it.</span></div></div>
+    <div class="fact"><div class="v">10</div><div class="d">non-functional requirements<span>Table 4-3. One per ISO/IEC 25010 characteristic, plus auditability and exportability.</span></div></div>
+    <div class="fact"><div class="v">44</div><div class="d">functional requirements<span>Appendix M, Table M-32. On 13 November: <b>33 as worded, 9 in part, 2 not as worded</b>; 25 as worded in September.</span></div></div>
+    <div class="fact"><div class="v">49</div><div class="d">business rules<span>Not listed in full in the paper. The team&rsquo;s register, rebuilt 12 to 20 September after her answers.</span></div></div>
+  </div>
+  <div class="call key"><span class="t">The difference, in one line each</span><p><b>Functional requirement:</b> what the system must do (&ldquo;the landlady shall record a payment&rdquo;). <b>Business rule:</b> a fact of her business the system must obey (&ldquo;water is &#8369;200 a person&rdquo;). <b>Non-functional requirement:</b> how well it must do it (secure, fast, usable).</p></div>
+
+  <h2>Table 4-2. The 7 gaps, traced</h2>
+  <table class="list"><tr><th>#</th><th>Gap found</th><th>System requirement</th><th>Module (Section)</th></tr>
+<tr><td class="c">1</td><td>No single tenant and unit record</td><td>Keep one record per unit and per tenant, with occupancy and move-in dates</td><td>Tenant and Room Management (4.2.2)</td></tr>
+<tr><td class="c">2</td><td>Inquiries not recorded</td><td>Let the public view units and send an inquiry about a specific unit</td><td>Booking and Reservation (4.2.3)</td></tr>
+<tr><td class="c">3</td><td>Manual arithmetic and unchecked receipts</td><td>Compute charges, record payments against the landlady&rsquo;s own invoice numbers, reproduce her reports</td><td>Financial Tracking (4.2.4)</td></tr>
+<tr><td class="c">4</td><td>Cash only, no digital option</td><td>Offer an optional online payment that the landlady verifies before it counts</td><td>Financial Tracking (4.2.4)</td></tr>
+<tr><td class="c">5</td><td>Requests not followed to completion</td><td>Record each request and its status until the landlady closes it</td><td>Maintenance Ticketing and Notification (4.2.5)</td></tr>
+<tr><td class="c">6</td><td>Anyone with the file sees everything</td><td>Give the landlady and each tenant access to only what their role needs</td><td>Role-Based Access Control (4.2.6)</td></tr>
+<tr><td class="c">7</td><td>One file on one device</td><td>Make the system reachable from any phone or computer</td><td>Progressive Web Application (4.2.7)</td></tr>
+  </table>
+
+  <h2>Table 4-3. The 10 non-functional requirements</h2>
+  <table class="list"><tr><th>Code</th><th>The system shall&hellip;</th><th>Measured in</th></tr>
+<tr><td class="c">NFR-001</td><td>Provide the required business functions accurately</td><td>Sections 4.3.1 to 4.3.4; 4.4.3</td></tr>
+<tr><td class="c">NFR-002</td><td>Be understandable to a non-technical administrator</td><td>4.3.7; 4.4.3 (Usability)</td></tr>
+<tr><td class="c">NFR-003</td><td>Protect personal and financial information</td><td>4.2.6; 4.4.4</td></tr>
+<tr><td class="c">NFR-004</td><td>Respond efficiently under the expected workload</td><td>Table 4-10; Tables M-25, M-31</td></tr>
+<tr><td class="c">NFR-005</td><td>Work on modern desktop and mobile browsers</td><td>Table 4-21; 4.4.3 (Compatibility)</td></tr>
+<tr><td class="c">NFR-006</td><td>Keep data consistent; no silent data loss</td><td>4.3.1, 4.3.3, 4.3.6 (Table M-26)</td></tr>
+<tr><td class="c">NFR-007</td><td>A modular, documented, maintainable code base</td><td>4.4.3 (Maintainability): <b>partly met</b></td></tr>
+<tr><td class="c">NFR-008</td><td>Deployable to hosting the team can maintain</td><td>4.2.1; Table 4-21</td></tr>
+<tr><td class="c">NFR-009</td><td>Financial and administrative changes traceable</td><td>4.2.6 (audit trail)</td></tr>
+<tr><td class="c">NFR-010</td><td>Business data usable outside the application</td><td>4.2.4 (Excel downloads)</td></tr>
+  </table>
+  <p style="font-size:10.5pt">NFR-008 first named the university&rsquo;s server; on the adviser&rsquo;s advice the system went on its own hosting, and the requirement was reworded to match.</p>
+
+  <h2>Table M-32. The 44 functional requirements</h2>
+  <p style="font-size:10.5pt"><span class="tag y">As worded</span> does what it says. <span class="tag p">In part</span> does some of it. <span class="tag n">Not as worded</span> reaches the landlady in another form. <span class="tag p">Interface only</span> done in the browser, nothing on the server. The two &ldquo;not as worded&rdquo;, FR-019 and FR-020, are on her Overview, worked out on the screen rather than by the server.</p>
+  <table class="list"><tr><th>Code</th><th>Requirement</th><th>Sep</th><th>13 Nov</th></tr>
+<tr><td class="c">FR-001</td><td><b>Authentication.</b> The system shall authenticate administrators and active tenants.</td><td><span class="tag y">As worded</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-002</td><td><b>Role-Based Access.</b> The system shall enforce access according to user role.</td><td><span class="tag y">As worded</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-003</td><td><b>Public Website.</b> The system shall display property information, room information, amenities, photos, and availability information.<br><span style="color:var(--faint)">Final system: Units, rates, photos and availability come from the records. The amenities are written into the screens, not stored</span></td><td><span class="tag p">In part</span></td><td><span class="tag p">In part</span></td></tr><tr><td class="c">FR-004</td><td><b>Public Inquiry.</b> A visitor shall be able to submit an inquiry for a specific room when that room is accepting inquiries.</td><td><span class="tag y">As worded</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-005</td><td><b>Inquiry Management.</b> The administrator shall view, manage, communicate with, and update inquiry statuses.</td><td><span class="tag y">As worded</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-006</td><td><b>Inquiry Conversion.</b> The administrator shall be able to reuse inquiry information during tenant onboarding.</td><td><span class="tag y">As worded</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-007</td><td><b>Room Management.</b> The administrator shall create, edit, view, publish, hide, reserve, occupy, maintain, and make rooms available.</td><td><span class="tag y">As worded</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-008</td><td><b>Room History.</b> The system shall preserve room occupancy and tenant history.<br><span style="color:var(--faint)">Final system: Past tenancies and every rate change are kept, and moved-out tenants can be listed, but no screen shows a unit's past rates or its tenants over time</span></td><td><span class="tag p">In part</span></td><td><span class="tag p">In part</span></td></tr><tr><td class="c">FR-009</td><td><b>Tenant Management.</b> The administrator shall manage tenant records and account status.</td><td><span class="tag y">As worded</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-010</td><td><b>Tenant Profile Updates.</b> Tenants shall be able to update permitted personal information.</td><td><span class="tag y">As worded</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-011</td><td><b>Billing.</b> The system shall support rent and water billing records.<br><span style="color:var(--faint)">Final system: Bills are kept, but a bill is raised only when the tenant opens a payment, and the landlady cannot write one herself</span></td><td><span class="tag p">In part</span></td><td><span class="tag p">In part</span></td></tr><tr><td class="c">FR-012</td><td><b>Due Dates.</b> The system shall support individual due dates.</td><td><span class="tag y">As worded</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-013</td><td><b>Overdue Monitoring.</b> The system shall identify overdue payments, a bill being overdue from the day after its due date, with no grace period.</td><td><span class="tag y">As worded</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-014</td><td><b>Manual Payments.</b> The administrator shall be able to record manual payments.</td><td><span class="tag y">As worded</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-015</td><td><b>Online Payments.</b> The system shall support optional online payment through Adyen for the GCash payment workflow.</td><td><span class="tag y">As worded</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-016</td><td><b>Payment Verification.</b> The administrator shall be able to verify online payments.</td><td><span class="tag y">As worded</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-017</td><td><b>Financial Corrections.</b> The administrator shall be able to correct financial records with auditability.</td><td><span class="tag y">As worded</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-018</td><td><b>Expense Management.</b> The administrator shall record categorized expenses and room allocations.<br><span style="color:var(--faint)">Final system: Each allocation must name a property area that exists, which the database enforces</span></td><td><span class="tag p">In part</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-019</td><td><b>Cash Flow.</b> The system shall calculate income, expenses, and net cash flow.<br><span style="color:var(--faint)">Final system: Income, expenses and net income are shown on the Overview, worked out on the screen, not by the server</span></td><td><span class="tag n">Not as worded</span></td><td><span class="tag n">Not as worded</span></td></tr><tr><td class="c">FR-020</td><td><b>Profitability Analytics.</b> The system shall present profitability-related graphs and trends.<br><span style="color:var(--faint)">Final system: The Overview's month-by-month chart of income and expenses, worked out on the screen, not by the server</span></td><td><span class="tag n">Not as worded</span></td><td><span class="tag n">Not as worded</span></td></tr><tr><td class="c">FR-021</td><td><b>Maintenance Tickets.</b> Tenants shall be able to create issue tickets.</td><td><span class="tag y">As worded</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-022</td><td><b>Attachments.</b> Tenants shall be able to attach photos to issue tickets.<br><span style="color:var(--faint)">Final system: The photo is sent through the server with the request, and the tenant sees it with the request</span></td><td><span class="tag p">In part</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-023</td><td><b>Ticket Priority.</b> Tickets shall support Emergency, High, Medium, and Low priority.</td><td><span class="tag y">As worded</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-024</td><td><b>Ticket Status.</b> Tenants shall be able to view ticket status.</td><td><span class="tag y">As worded</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-025</td><td><b>Ticket Administration.</b> The administrator shall manage and close tickets.</td><td><span class="tag y">As worded</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-026</td><td><b>Communication.</b> The system shall centralize relevant tenant, inquiry, and issue communication.<br><span style="color:var(--faint)">Final system: A prospective tenant can now read and answer replies with the reference code given when the inquiry was sent</span></td><td><span class="tag p">In part</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-027</td><td><b>Notifications.</b> The system shall provide in-system notifications for important events.</td><td><span class="tag y">As worded</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-028</td><td><b>Reports.</b> The system shall provide live reports and export capabilities.<br><span style="color:var(--faint)">Final system: The Overview and the Excel workbooks are live, but no server endpoint returns report totals</span></td><td><span class="tag p">In part</span></td><td><span class="tag p">In part</span></td></tr><tr><td class="c">FR-029</td><td><b>Audit Logs.</b> The system shall record important actions and financial changes.</td><td><span class="tag y">As worded</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-030</td><td><b>Offline-Ready Access.</b> The system may provide limited offline-ready access to cached resources and safe previously available data.<br><span style="color:var(--faint)">Final system: The app and the public pages work offline, but no signed-in record is kept for offline use</span></td><td><span class="tag p">In part</span></td><td><span class="tag p">In part</span></td></tr><tr><td class="c">FR-031</td><td><b>Monthly Income Report Layout.</b> The system shall reproduce the landlady's Monthly Income Report layout, units grouped by cluster (BH, Back Apartment, Penthouse, Front Apartment, Linda) in canonical order, with per-cluster and grand subtotals.<br><span style="color:var(--faint)">Final system: The server builds the workbook in her layout: clusters in order, subtotals, and Linda apart</span></td><td><span class="tag p">In part</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-032</td><td><b>Guided Monthly Payment Entry.</b> The administrator shall record a monthly payment through a guided form (unit, date, contact and invoice, rent amount), with rent period, 50% share, and remitted amount computed automatically.<br><span style="color:var(--faint)">Final system: The rent period comes from the anniversary date, and the 50% Share and remitted amount are computed columns</span></td><td><span class="tag p">In part</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-033</td><td><b>Occupant Count Memory.</b> The system shall pre-fill a unit's occupant count from the same tenant's previous month entry, editable by the administrator.<br><span style="color:var(--faint)">Final system: The occupant count is filled in from the tenancy, editable, rather than from the previous month's receipt</span></td><td><span class="tag n">Not as worded</span></td><td><span class="tag p">In part</span></td></tr><tr><td class="c">FR-034</td><td><b>Water Payment Validation.</b> The system shall validate that Water Payment equals Occupants × &#8369;200 and warn the administrator before saving a mismatched value.<br><span style="color:var(--faint)">Final system: Water is worked out from the occupants at the configured rate, so a mismatched amount cannot be saved</span></td><td><span class="tag p">In part</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-035</td><td><b>One-Time Onboarding Fields.</b> The system shall capture Anniversary Date and Deposit once, at tenant onboarding, and reuse them on every subsequent monthly entry without re-entry.<br><span style="color:var(--faint)">Final system: The anniversary date is reused for every receipt. The deposit is shown on the tenant's pages, not on receipts</span></td><td><span class="tag p">In part</span></td><td><span class="tag p">In part</span></td></tr><tr><td class="c">FR-036</td><td><b>Linda Billing Flow.</b> The system shall record Linda's units (LF, LB) in their own section, separate from the other clusters. Water is charged at the same per-occupant rate as every other unit.<br><span style="color:var(--faint)">Final system: Linda's units are kept in their own section, with water at the same per-occupant rate</span></td><td><span class="tag p">In part</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-037</td><td><b>Monthly Expenses Ledger.</b> The system shall reproduce the landlady's Monthly Expenses ledger (date, OR or supplier, one-or-more Property Area allocations, and one fixed expense category per entry).</td><td><span class="tag y">As worded</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-038</td><td><b>Split Expense Entry.</b> The administrator shall be able to allocate a single expense entry's amount across more than one Property Area without re-entering its date, supplier, or category.</td><td><span class="tag y">As worded</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-039</td><td><b>Automatic Expense Totals.</b> The system shall automatically compute an expense entry's row total, each Property Area's monthly bottom total, and each category's "this month" total.<br><span style="color:var(--faint)">Final system: Row totals are stored. The area and category totals are worked out on the screen and in the workbook</span></td><td><span class="tag p">In part</span></td><td><span class="tag p">In part</span></td></tr><tr><td class="c">FR-040</td><td><b>Expense Category Cumulative Totals.</b> The system shall automatically roll each expense category's cumulative total forward from the previous month.<br><span style="color:var(--faint)">Final system: The running total per category appears in the Excel workbook only</span></td><td><span class="tag p">In part</span></td><td><span class="tag p">In part</span></td></tr><tr><td class="c">FR-041</td><td><b>Fixed Expense Category Dropdown.</b> The system shall present the fixed expense category list (with Salaries sub-lines 6a/6b/6c) as a dropdown when tagging an expense entry. The administrator may add a category of her own after the thirteen.</td><td><span class="tag y">As worded</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-042</td><td><b>Expense/Category Reconciliation Check.</b> The system shall be able to verify that the sum of category "this month" totals equals the sum of Property Area bottom totals for the same month.</td><td><span class="tag y">As worded</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-043</td><td><b>Admin-Only Income/Expense Entry.</b> Only the administrator shall be able to create or edit Monthly Income Report and Monthly Expenses Report entries.</td><td><span class="tag y">As worded</span></td><td><span class="tag y">As worded</span></td></tr><tr><td class="c">FR-044</td><td><b>Excel Export of Income/Expense Reports.</b> The system shall export the Monthly Income Report and Monthly Expenses Report as Excel-compatible spreadsheet files, matching their defined layouts.<br><span style="color:var(--faint)">Final system: The server writes both ledgers as Excel workbooks in their layouts</span></td><td><span class="tag p">Interface only</span></td><td><span class="tag y">As worded</span></td></tr>  </table>
+
+  <h2>The 49 business rules, each with its evidence</h2>
+  <p style="font-size:10.5pt"><b>Came from:</b> &ldquo;Analysis&rdquo; = the interviews, observation and workbook review for the proposal; &ldquo;Her workbook&rdquo; = a column or practice in her income or expense sheet; &ldquo;Her answer&rdquo; = a dated answer in Table 3-4. <b>Evidence</b> = where the system shows the rule holds: a test step, a requirement grade, or the ledger check read on 7 December 2026.</p>
+  <table class="list"><tr><th>Code</th><th style="width:36%">Rule</th><th style="width:20%">Came from</th><th>Evidence</th></tr>
+<tr><td class="c">BR-001</td><td>Single property scope: Hivelet manages one property, the Fe Galang Da Silva Boarding House.</td><td>Analysis (interviews, before July)</td><td>The system has no list of properties; every unit belongs to one of the five clusters.</td></tr>
+<tr><td class="c">BR-002</td><td>Room identity: each unit is unique, identified by its room number and floor.</td><td>Her answer, 13 Sep (33 units)</td><td>Ledger check, 7 Dec: &ldquo;33 rooms, no duplicate room number&rdquo;.</td></tr>
+<tr><td class="c">BR-003</td><td>Historical preservation: records are never silently deleted because something is no longer active.</td><td>Analysis (interviews, before July)</td><td>A receipt is voided with a reason, not deleted; the database refuses to delete a unit that holds payments (Section 4.2).</td></tr>
+<tr><td class="c">BR-004</td><td>Room occupancy: a unit is occupied when the landlady records an active tenant for it.</td><td>Analysis (interviews, before July)</td><td>Ledger check: &ldquo;no room has two active tenancies&rdquo;; 33 units, 33 occupied, 33 active tenancies.</td></tr>
+<tr><td class="c">BR-005</td><td>Room availability: the landlady makes a unit available again, or under maintenance, with an expected date.</td><td>Analysis (interviews, before July)</td><td>Walkthrough step 24: the tenant moved out and the unit showed Available.</td></tr>
+<tr><td class="c">BR-006</td><td>Reservation: a reserved unit takes no new public inquiries.</td><td>Analysis (interviews, before July)</td><td>FR-004, as worded: an inquiry can be sent only for a unit accepting inquiries.</td></tr>
+<tr><td class="c">BR-007</td><td>Website visibility: a unit&rsquo;s status and whether it shows on the public site are separate.</td><td>Analysis (interviews, before July)</td><td>The landlady can show or hide a unit on the public site apart from its status.</td></tr>
+<tr><td class="c">BR-008</td><td>Primary contact: each unit has one accountable contact.</td><td>Analysis (interviews, before July)</td><td>Ledger check: &ldquo;33 occupied rooms, each with exactly one primary contact&rdquo;.</td></tr>
+<tr><td class="c">BR-009</td><td>Inquiry conversion: onboarding reuses the inquiry&rsquo;s details; it does not guarantee a tenancy.</td><td>Analysis (interviews, before July)</td><td>FR-006, as worded.</td></tr>
+<tr><td class="c">BR-010</td><td>Due date: each tenant&rsquo;s due date comes from their own move-in (anniversary) date.</td><td>Her workbook (Anniv Date column)</td><td>The rent period runs from the tenant&rsquo;s own day (Table 4-6, BR-033 example).</td></tr>
+<tr><td class="c">BR-011</td><td>Overdue: a payment is overdue from the day after its due date.</td><td>Her answer, 13 Sep</td><td>FR-013, as worded; Table 4-6 example.</td></tr>
+<tr><td class="c">BR-012</td><td>No grace period in billing: overdue the day after the due date; her one-week wait is a follow-up, not a billing window.</td><td>Her answers, 13 and 17 Sep</td><td>The grace-period setting is 0; her own words are on page B4a.</td></tr>
+<tr><td class="c">BR-013</td><td>Full payment: tenants pay in full; a partial payment is an exception she records.</td><td>Analysis (interviews, before July)</td><td>Ledger check: &ldquo;6 bills marked Paid, each covered&rdquo;; the lost-debt defect fixed (4.3.1).</td></tr>
+<tr><td class="c">BR-014</td><td>Water fee: &#8369;200 per person.</td><td>Her workbook (Water column)</td><td>Water is worked out from the occupants and cannot be typed (walkthrough step 18).</td></tr>
+<tr><td class="c">BR-015</td><td>Electricity: paid to the electric company, not billed by Hivelet.</td><td>Analysis (interviews, before July)</td><td>Delimitation 3 (Section 1.4): each unit has its own meter.</td></tr>
+<tr><td class="c">BR-016</td><td>Online payment: optional GCash through Adyen, verified before it counts.</td><td>The study&rsquo;s GCash requirement</td><td>Adyen with GCash works end to end in Adyen&rsquo;s test environment, with no real money (4.3.2).</td></tr>
+<tr><td class="c">BR-017</td><td>Payment verification: an online payment waits until the landlady confirms it.</td><td>Analysis (interviews, before July)</td><td>Ledger check: &ldquo;38 payments, none Verified without a verifier&rdquo;.</td></tr>
+<tr><td class="c">BR-018</td><td>Payment correction: a correction keeps the old and new values.</td><td>Analysis (interviews, before July)</td><td>FR-017, as worded; every correction writes an audit record (4.2.6).</td></tr>
+<tr><td class="c">BR-019</td><td>Report recalculation: a confirmed correction changes the reports.</td><td>Analysis (interviews, before July)</td><td>A test receipt voided returned the ledger to its 937 rows (4.3.2).</td></tr>
+<tr><td class="c">BR-020</td><td>Expense allocation: expenses have categories and may be assigned to an area.</td><td>Her workbook (expenses sheet)</td><td>FR-018, as worded on 13 November.</td></tr>
+<tr><td class="c">BR-021</td><td>Ticket priority: Emergency, High, Medium, Low.</td><td>Analysis (interviews, before July)</td><td>FR-023, as worded.</td></tr>
+<tr><td class="c">BR-022</td><td>Ticket visibility: a new request reaches the landlady at once.</td><td>Analysis (interviews, before July)</td><td>Walkthrough steps 12 and 13, passed.</td></tr>
+<tr><td class="c">BR-023</td><td>Ticket closure: only the landlady closes a request.</td><td>Analysis (interviews, before July)</td><td>Walkthrough step 21: In Progress, then Resolved, tenant notified.</td></tr>
+<tr><td class="c">BR-024</td><td>Tenant privacy: a tenant sees only their own records.</td><td>Analysis (interviews, before July)</td><td>Walkthrough step 17: another tenant&rsquo;s request returns Not Found; ledger check: no tenant named on the public site.</td></tr>
+<tr><td class="c">BR-025</td><td>Tenant deactivation: moving out ends the account; the history stays.</td><td>Analysis (interviews, before July)</td><td>Walkthrough step 24. Settling the deposit stays her own bookkeeping, by her choice.</td></tr>
+<tr><td class="c">BR-026</td><td>Duplicate prevention: no duplicate person or active account.</td><td>Analysis (interviews, before July)</td><td>Ledger check: &ldquo;33 tenants, no repeated email or phone&rdquo;; walkthrough step 9.</td></tr>
+<tr><td class="c">BR-027</td><td>Returning tenant: linked to their old record, not a new one.</td><td>Analysis (interviews, before July)</td><td>The team&rsquo;s rule audit, September 2026: enforced.</td></tr>
+<tr><td class="c">BR-028</td><td>Auditability: important actions are traceable.</td><td>Analysis (interviews, before July)</td><td>The audit trail the app cannot edit, delete or empty (4.2.6); FR-029.</td></tr>
+<tr><td class="c">BR-029</td><td>Current month dashboard: the money figures default to the current month.</td><td>Analysis (interviews, before July)</td><td>The team&rsquo;s rule audit, September 2026: in part.</td></tr>
+<tr><td class="c">BR-030</td><td>Exportability: records can be used outside Hivelet.</td><td>Analysis (interviews, before July)</td><td>The Excel downloads (FR-044); NFR-010.</td></tr>
+<tr><td class="c">BR-031</td><td>Online authority: the server is the source of truth; offline copies never override it.</td><td>Analysis (interviews, before July)</td><td>Delimitation 1: offline only reads; saving needs a connection (4.3.6).</td></tr>
+<tr><td class="c">BR-032</td><td>Canonical unit list: 33 units in five clusters, in a fixed order.</td><td>Her workbook; her answer, 13 Sep</td><td>Ledger check: &ldquo;33 units, 5 clusters&rdquo;.</td></tr>
+<tr><td class="c">BR-033</td><td>Rent period derivation: &ldquo;Rent For&rdquo; is worked out from the anniversary date, never typed.</td><td>Her workbook (Rent For column)</td><td>FR-032, as worded; Table 4-6 example.</td></tr>
+<tr><td class="c">BR-034</td><td>Occupant count carries forward, editable.</td><td>Her workbook (Occupants column)</td><td>FR-033, in part: filled in from the tenancy, editable.</td></tr>
+<tr><td class="c">BR-035</td><td>50% Share is derived: a system-computed figure equal to half that row&rsquo;s Rent Amount, kept for ledger parity with the owner&rsquo;s historical spreadsheet.</td><td>Her workbook (50% Share column)</td><td>Computed column; Table 4-6: &#8369;8,500 &divide; 2 = &#8369;4,250.</td></tr>
+<tr><td class="c">BR-036</td><td>Water payment validation: water must equal occupants &times; &#8369;200.</td><td>Her workbook</td><td>Met by construction since 30 Sep: water cannot be typed.</td></tr>
+<tr><td class="c">BR-037</td><td>Garbage fee. <b>Retired 30 September 2026</b>; kept in the register as a record.</td><td>Her workbook (GBG column)</td><td>The column was removed from the system and the workbook (migration 066).</td></tr>
+<tr><td class="c">BR-038</td><td>Remitted amount = Rent + Water, computed.</td><td>Her workbook (Remitted column)</td><td>The ledger check tests the formula on every row.</td></tr>
+<tr><td class="c">BR-039</td><td>Deposit equals the rent when the tenant moved in; set once.</td><td>Her answer, 17 to 20 Sep (the advance is the deposit)</td><td>Stored on the tenancy and shown to the tenant (13 Oct).</td></tr>
+<tr><td class="c">BR-040</td><td>Linda&rsquo;s units: water at &#8369;200 per occupant like every unit; the money kept apart.</td><td>Her answer, 20 Sep</td><td>Ledger check: &ldquo;Linda water sits in the Linda column &hellip; none misfiled&rdquo;.</td></tr>
+<tr><td class="c">BR-041</td><td>Six property areas for expenses (Penthouse added).</td><td>Her workbook; her answer, 13 Sep</td><td>Ledger check: all 6 areas offered and match the database.</td></tr>
+<tr><td class="c">BR-042</td><td>One category per expense entry, even when split.</td><td>Her workbook</td><td>The expense form takes one category.</td></tr>
+<tr><td class="c">BR-043</td><td>Expense categories: thirteen built in; she may add her own.</td><td>Her workbook; her answer, 12 Oct</td><td>FR-041, as worded.</td></tr>
+<tr><td class="c">BR-044</td><td>Split expense: one entry across several areas.</td><td>Her workbook</td><td>FR-038, as worded. Not exercised in the walkthrough (step 22).</td></tr>
+<tr><td class="c">BR-045</td><td>Expense row total is the sum of its allocations, computed.</td><td>Her workbook</td><td>Ledger check: &ldquo;expense totals equal their allocations, to the centavo&rdquo;.</td></tr>
+<tr><td class="c">BR-046</td><td>Category totals: this month and running total, computed.</td><td>Her workbook</td><td>FR-039 and FR-040, in part: the running total is in the Excel workbook only.</td></tr>
+<tr><td class="c">BR-047</td><td>Category totals must equal area totals each month.</td><td>Her workbook</td><td>FR-042, as worded.</td></tr>
+<tr><td class="c">BR-048</td><td>Only the landlady writes the income and expense ledgers.</td><td>Analysis (interviews, before July)</td><td>Table 4-7; FR-043, as worded.</td></tr>
+<tr><td class="c">BR-049</td><td>Both ledgers export to Excel in her layout.</td><td>Her workbook</td><td>FR-044, as worded; report reconciliation 490 of 490 (Table 4-8).</td></tr>
+  </table>
+</section>
+
 
 <section class="chapter">
   <div class="kicker"><span class="n">B5</span>Chapter 4.2</div>
@@ -336,7 +499,7 @@
     <tr><td>Acceptance</td><td>Simultaneous use</td><td class="n">4</td><td class="n">4</td><td class="n">0</td><td class="n">3</td></tr>
     <tr class="tot"><td>All</td><td></td><td class="n">83</td><td class="n">82</td><td class="n">1</td><td class="n">8</td></tr>
   </table>
-  <div class="call no"><span class="t">The one failure: walkthrough step 23b</span><p>With the connection cut, the Overview showed &#8369;0 where the design requires &ldquo;&mdash;&rdquo;, so a missing figure could be read as a zero balance. Fixed; passed when re-tested on the landlady&rsquo;s laptop (13 October).</p></div>
+  <div class="call no"><span class="t">The one failure: walkthrough step 23b</span><p>With the connection cut, the Overview showed &#8369;0 where the design requires &ldquo;&mdash;&rdquo;, so a missing figure could be read as a zero balance. Fixed; passed when re-tested on the landlady&rsquo;s laptop (13 October). It still counts as failed here because this table records the testing day; see B6a, with the 8 &ldquo;not done&rdquo;.</p></div>
 
   <h2>4.3.1 Automated verification (Table 4-8)</h2>
   <table>
@@ -389,6 +552,64 @@
     <div class="fact"><div class="v">94<small>%</small></div><div class="d"><b>Round 2, 31 October to 10 November</b> (Table M-30)<span>On the redesigned system: ten tenants, 151 of 160 without help; four prospective tenants, 31 of 32 (97%). Every task completed. No times recorded this round.</span></div></div>
   </div>
 </section>
+
+<section class="chapter">
+  <div class="kicker"><span class="n">B6a</span>Chapter 4.3, explained</div>
+  <h1>What Each Test Number Means</h1>
+  <div class="remember"><span class="t">Read Table 4-12 like this</span><p><b>Run</b> = tests actually carried out on the day. <b>Not done</b> = tests not performed as written, or not applicable, so they are <b>left out of Run</b> and out of the pass rate. 82 passed of 83 run = 98.8%.</p></div>
+
+  <h2>Why one &ldquo;failed&rdquo; if it was fixed on 13 October</h2>
+  <ol class="steps">
+    <li><b>30 September, testing day:</b> walkthrough step 23b. The connection was cut on purpose. The Overview&rsquo;s money tiles showed <b>&#8369;0</b> and &ldquo;Try again&rdquo; instead of <b>&ldquo;&mdash;&rdquo;</b>. A &#8369;0 can be read as &ldquo;she collected nothing&rdquo;; the design says an unknown figure must show &ldquo;&mdash;&rdquo;. So it <b>failed</b>.</li>
+    <li><b>After the testing day:</b> the screen was corrected to show &ldquo;&mdash;&rdquo; when it cannot reach the server.</li>
+    <li><b>13 October:</b> re-tested on the landlady&rsquo;s laptop; it <b>passed</b> (Table 4-20; Appendix C, &ldquo;Re-test (13 Oct)&rdquo;).</li>
+  </ol>
+  <div class="call key"><span class="t">The answer to give</span><p>&ldquo;Table 4-12 records each test as it ran on the day. A fix does not rewrite that result; it is reported separately, with its re-test, in Table 4-20. Reporting it this way is honest: 82 of 83, not 83 of 83. It was not a critical defect.&rdquo;</p></div>
+
+  <h2>The 8 tests marked &ldquo;Not done&rdquo;</h2>
+  <table>
+    <tr><th style="width:16%">Test</th><th>What was planned</th><th>What happened</th></tr>
+    <tr><td colspan="3" style="background:var(--brand-soft)"><b>5 in the landlady&rsquo;s walkthrough</b> (Appendix M, Table M-1; 30 rows, 25 run)</td></tr>
+    <tr><td class="n">Step 7</td><td>Change a unit&rsquo;s rate; the change is recorded</td><td>Skipped; the unit kept its &#8369;30,000 rate</td></tr>
+    <tr><td class="n">Step 22</td><td>Record a &#8369;100 expense, then edit and delete it</td><td>Entered as two expenses (&#8369;60 and &#8369;40); not edited or deleted</td></tr>
+    <tr><td class="n">Step 22b</td><td>Split one expense across two areas</td><td>Same as step 22, so the split was not exercised</td></tr>
+    <tr><td class="n">Step 25</td><td>Remove the test records on screen; ledger back to 937 rows</td><td>Done by the team after the session instead</td></tr>
+    <tr><td class="n">Step 26</td><td>Restore the rate changed in step 7</td><td>Not needed, because step 7 was skipped</td></tr>
+    <tr><td colspan="3" style="background:var(--brand-soft)"><b>3 in simultaneous use</b> (Appendix M, Table M-22; 7 tests, 4 run)</td></tr>
+    <tr><td class="n">C-03, C-04</td><td>Every tenant sends a message at the same moment</td><td>Not performed; only two tenants attended together. One tenant sent a note and the landlady answered within a minute</td></tr>
+    <tr><td class="n">C-05</td><td>The landlady changes two requests; those tenants are notified</td><td>Not applicable: by her decision a tenant is told when a repair is done, not started</td></tr>
+    <tr><td class="n">C-06</td><td>A double tap on Send saves one message</td><td>Not performed</td></tr>
+  </table>
+  <p style="font-size:10.5pt">C-03 and C-04 share one row in Table M-22, so the 3 &ldquo;not done&rdquo; rows are C-03/C-04, C-05 and C-06.</p>
+
+  <h2>Table 4-8: what each number counts</h2>
+  <p>Each suite is a program that reads the live system, writes nothing, and runs many small <b>checks</b>. &ldquo;78 of 78&rdquo; means the suite ran 78 checks and every one passed.</p>
+  <table>
+    <tr><th style="width:24%">Suite</th><th class="n" style="width:11%">Number</th><th>What the number counts</th></tr>
+    <tr><td>Endpoint and access control</td><td class="n">78 / 78</td><td>78 checks: every server address the screens call answers, each role reaches only what it may, and bad input is refused</td></tr>
+    <tr><td>Ledger integrity</td><td class="n">937 &middot; 5</td><td>All 937 transferred income rows tested against the business rules; the <b>5</b> are the five invoice numbers of page B4a, reported every run, not hidden</td></tr>
+    <tr><td>Report reconciliation</td><td class="n">490 / 490</td><td>490 comparisons of a figure in the downloaded Excel reports with the same figure in the database, month by month</td></tr>
+    <tr><td>Payment gateway</td><td class="n">73 / 73</td><td>73 checks on messages from Adyen: a forged signature is refused, and each kind of message is recorded the right way</td></tr>
+    <tr><td>Record relations</td><td class="n">30 / 30</td><td>30 checks that linked records agree: a payment with its bill, a repair request with its unit</td></tr>
+    <tr><td>Data presentation</td><td class="n">6 / 6</td><td>6 checks that no screen shows stored, sample or empty data as if it were a live figure</td></tr>
+    <tr><td>Document consistency</td><td class="n">44 &middot; 49</td><td>The requirements matrix (44) and the business rule register (49) agree with themselves</td></tr>
+  </table>
+  <div class="facts">
+    <div class="fact"><div class="v">20</div><div class="d">suites, all passed the evening before testing day<span>The &ldquo;20 of 20&rdquo; in Table 4-12 counts suites, not checks.</span></div></div>
+    <div class="fact"><div class="v">21</div><div class="d">suites now<span>The 21st, added 12 October, sends the same receipt or checkout many times at once; one is saved (4.3.6).</span></div></div>
+  </div>
+
+  <h2>&ldquo;60 routes checked every run&rdquo;</h2>
+  <p>A <b>route</b> is one address on the server that does one job, for example &ldquo;record a payment&rdquo; or &ldquo;show my bills&rdquo;. Hivelet has <b>60 routes</b> that need a signed-in landlady or tenant. Every role&rsquo;s rights are written once, in <b>one permission matrix</b> (Table 4-7). On every verification run a check looks up each of the 60 routes in that matrix and confirms the server lets in only the role the matrix allows. So a route whose guard does not match the matrix is caught by the check. <span class="src">Section 4.2.6</span></p>
+
+  <h2>&ldquo;bcrypt with a salt&rdquo;</h2>
+  <p style="font-size:11pt">With the other rules of 4.2.6: at least 10 characters with a letter and a number; breached passwords refused; 15-minute lock after 5 failed sign-ins; a starting password must be changed.</p>
+  <div class="grid g2">
+    <div class="tile"><div class="ico">{{i:lock}}</div><h3>bcrypt</h3><p>A one-way scrambling of the password. The database keeps only the scrambled form, a <b>hash</b>; the password itself is never stored. At sign-in the typed password is scrambled the same way and the two hashes compared. bcrypt is slow on purpose (cost 12), so mass guessing is impractical.</p></div>
+    <div class="tile"><div class="ico">{{i:shield}}</div><h3>Salt</h3><p>A random value mixed into each password before it is scrambled, different for every account. Two people with the same password get <b>different hashes</b>, so one cracked hash does not reveal the others, and ready-made tables of common passwords are useless.</p></div>
+  </div>
+</section>
+
 
 <section class="chapter">
   <div class="kicker"><span class="n">B7</span>Chapter 4.4 and 4.5</div>
@@ -499,7 +720,7 @@
   <div class="qa"><div class="q">{{i:cal}} 2. Booking and reservation management (4.2.3)</div><div class="a">A visitor sends an inquiry about a unit with no account, and gets a private link and a reference code. The landlady answers, may mark the unit <b>Reserved</b> (it then takes no new inquiry), and moves the person in. <b>Nothing is booked or paid for online.</b></div></div>
   <div class="qa"><div class="q">{{i:wallet}} 3. Financial tracking with optional online payment (4.2.4)</div><div class="a">Cash is recorded with her own invoice number, never made up; it warns of a payment already recorded for that period; filed under the month the rent is for. Excel downloads in her layout. A GCash payment enters <b>Pending Verification</b> and counts only after she verifies it. A month with no receipt shows <b>&ldquo;Not recorded&rdquo;</b>, never owed. Receipts are voided, never deleted.</div></div>
   <div class="qa"><div class="q">{{i:wrench}} 4. Maintenance ticketing and notification (4.2.5)</div><div class="a">Title, description, priority, an optional photo. The tenant follows it and may cancel it until a technician is sent. Only the landlady closes it; the tenant is notified. She can log a repair she was told about in person, even for an empty unit.</div></div>
-  <div class="qa"><div class="q">{{i:lock}} 5. Role-based access control (4.2.6)</div><div class="a">Three roles, public, tenant and administrator, from <b>one permission matrix</b> (Table 4-7); 60 routes checked on every run. Passwords: bcrypt with a salt; at least 10 characters with a letter and a number; breached passwords refused; lock after 5 failures; an audit trail the app cannot edit, delete or empty.</div></div>
+  <div class="qa"><div class="q">{{i:lock}} 5. Role-based access control (4.2.6)</div><div class="a">Three roles, public, tenant and administrator, from <b>one permission matrix</b> (Table 4-7); each of the 60 signed-in server routes checked against it on every run (explained in B6a). Passwords: stored only as bcrypt hashes, each with its own random salt (B6a); at least 10 characters with a letter and a number; breached passwords refused; lock after 5 failures; an audit trail the app cannot edit, delete or empty.</div></div>
   <div class="qa"><div class="q">{{i:phone}} 6. PWA support (4.2.7)</div><div class="a">A service worker and a manifest; installs from the browser; opens in its own window; about 1.2 MB. Offline: a read-only copy of what was last loaded, under &ldquo;No connection &middot; Transactions unavailable&rdquo;; removed at sign-out. Tables become lists on a phone.</div></div>
   <div class="remember"><span class="t">The GCash sentence: say it exactly</span><p>Adyen with GCash works end to end in Adyen&rsquo;s test environment and takes no real money. It is optional. Going live needs the owner&rsquo;s merchant onboarding documents.</p></div>
 </section>
@@ -703,8 +924,8 @@
     <div class="fact"><div class="v">&#8369;200</div><div class="d">water, per occupant per month</div></div>
     <div class="fact"><div class="v">937</div><div class="d">income rows transferred, January 2024 to July 2026</div></div>
     <div class="fact"><div class="v">1,327</div><div class="d">expense allocations transferred</div></div>
-    <div class="fact"><div class="v">43<small>%</small></div><div class="d">402 of 937 with no anniversary date and no deposit</div></div>
-    <div class="fact"><div class="v">5</div><div class="d">invoice numbers each used for two payments, kept as written</div></div>
+    <div class="fact"><div class="v">43<small>%</small></div><div class="d">402 of the 937 payment rows in her income sheet had the Anniversary Date and Deposit columns empty</div></div>
+    <div class="fact"><div class="v">5</div><div class="d">invoice numbers from her paper book, each written on two different payment rows; kept as written</div></div>
   </div>
   <h2>The build</h2>
   <div class="facts">
@@ -762,7 +983,7 @@
   <p class="lead">Each has a true, simple answer. Know it before a panelist finds it.</p>
   <div class="qa"><div class="q">The ERD shows 21 tables; Appendix N lists 24.</div><div class="a">21 working tables plus 3 backup tables kept from data corrections (4.2.1).</div></div>
   <div class="qa"><div class="q">20 suites in Table 4-8; 21 elsewhere.</div><div class="a">20 ran on 29 September for Table 4-8; the 21st, for simultaneous saves, was added on 12 October (4.3.6).</div></div>
-  <div class="qa"><div class="q">Figure 3-10 and the Gantt chart draw the first build inside Iteration 1, but the text says Iteration 1 began on 12 September.</div><div class="a">The text and Appendix T count three periods: first build (24 July to 28 August), Iteration 1 (12 September to 31 October), Iteration 2 (from 1 November). The charts shade the first build with Iteration 1. Our slide 4 follows the text.</div></div>
+  <div class="qa"><div class="q">Figure 3-9 and the Gantt chart draw the first build inside Iteration 1, but the text says Iteration 1 began on 12 September.</div><div class="a">The text and Appendix T count three periods: first build (24 July to 28 August), Iteration 1 (12 September to 31 October), Iteration 2 (from 1 November). The charts shade the first build with Iteration 1. Our slide 4 follows the text.</div></div>
   <div class="qa"><div class="q">So many different counts: 15, 22, 6, 35, 51.</div><div class="a">Different things: 15 defects in behaviour and 22 errors in the documents at the start of Iteration 1; 6 audit defects; 35 defects found in testing (Table 4-20); 51 improvements from feedback and testing (Table 4-19).</div></div>
   <div class="qa"><div class="q">Appendix J dates the second form round 31 October to 10 November, but the three evaluators rated on 12 November.</div><div class="a">The users&rsquo; second round ran 31 October to 10 November; the three technical evaluators reviewed and answered on 12 November (3.2.4; Table T-3). Say exactly that.</div></div>
   <div class="qa"><div class="q">Four prospective tenants did the tasks, but only three rated.</div><div class="a">Five forms came back from prospective tenants; two were answered in another group&rsquo;s section and left out (Table 4-15).</div></div>
@@ -792,7 +1013,7 @@
   </table>
   <h2>The problem and the objectives</h2>
   <div class="qa"><div class="q">What problem does Hivelet solve?</div><div class="a">Her records were not connected: Excel on a USB drive, a paper invoice book, cash, and requests and inquiries with no record. <span class="src">1.1; Table 4-1</span></div></div>
-  <div class="qa"><div class="q">How do you know?</div><div class="a">Her own records: 402 of 937 rows (43%) with no anniversary date or deposit, and five invoice numbers used twice. <span class="src">4.1.1</span></div></div>
+  <div class="qa"><div class="q">How do you know?</div><div class="a">Her own records: of the 937 payment rows in her income sheet, 402 (43%) had no anniversary date and no deposit, and five invoice numbers from her paper book were each written on two different payments. The rows are on page B4a. <span class="src">4.1.1</span></div></div>
   <div class="qa"><div class="q">Is the landlady the owner?</div><div class="a">No. She manages it for the owner and is the only administrator. That is why going live with GCash needs the owner&rsquo;s documents. <span class="src">1.1</span></div></div>
   <div class="qa"><div class="q">Why only 33 of 44 requirements as worded?</div><div class="a">We graded strictly against the exact wording: 9 in part, 2 not as worded. Those two (cash flow, profitability) are on her Overview, worked out on screen rather than by the server. <span class="src">4.1.2</span></div></div>
   <div class="qa"><div class="q">What does it not do?</div><div class="a">Save offline; refunds; bank reconciliation; electricity. <span class="src">1.4</span></div></div>
@@ -936,7 +1157,7 @@
   <h1>Answers</h1>
   <ol class="steps">
     <li>33 units in five clusters; 32 occupied.</li>
-    <li>937 income rows and 1,327 expense allocations; 402 of 937 (43%) with no anniversary date and no deposit; 5 invoice numbers each used twice.</li>
+    <li>937 income rows and 1,327 expense allocations; 402 of the 937 income rows (43%) with the Anniversary Date and Deposit columns empty; 5 invoice numbers from her book each written on two different payment rows.</li>
     <li>To address the mismatch between existing property management systems and the realities of small, resource-constrained boarding houses by designing, developing and evaluating Hivelet, a web-based apartment management system that improves administrative workflow integration, communication and operational control.</li>
     <li>Tenant and room management; booking and reservation management; financial tracking with optional online payment; maintenance ticketing and notification; role-based access control; PWA support.</li>
     <li>First build 24 Jul to 28 Aug (95 commits); Iteration 1, 12 Sep to 31 Oct (1,732); Iteration 2 from 1 Nov (323 to 30 Nov).</li>

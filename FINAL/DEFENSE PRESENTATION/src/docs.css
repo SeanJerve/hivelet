@@ -177,3 +177,18 @@ html.print .must{background:#fff;border:1px solid #b9c9bf}
 html.print .cue{background:#fff;border:1px solid #b9c9bf}
 html.print .steps li::before{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
 html.print .opener .pn{opacity:.5}
+
+/* evidence pages (7 Dec) */
+.term{font-family:'Cascadia Mono',Consolas,monospace;font-size:9.5pt;line-height:1.5;background:#0f1a14;color:#d9efe2;border-radius:12px;padding:12px 16px;margin:8px 0 14px;white-space:pre-wrap;break-inside:avoid}
+.term .ok{color:#7fe0a6}.term .hd{color:#ffd88a}.term .dim{color:#8fa79a}
+table.sheet{font-size:9.5pt;border:1px solid #b9c9bf}
+table.sheet th{background:#eef4f0;color:#26332b;text-transform:none;letter-spacing:0;font-size:9pt;border:1px solid #c9d6ce;padding:5px}
+table.sheet td{border:1px solid #d8e2dc;padding:5px;text-align:center}
+table.sheet .hl{background:#fde7e2;color:#9a3a28;font-weight:700}
+table.list{font-size:9.6pt}
+table.list td{padding:5px 6px}
+table.list td.c{white-space:nowrap;font-family:var(--sora);font-weight:700;color:var(--ink)}
+.tag{display:inline-block;font-family:var(--sora);font-weight:700;font-size:8.5pt;padding:1px 7px;border-radius:9px;white-space:nowrap}
+.tag.y{background:#dff2e7;color:#17603f}.tag.p{background:#fbecd0;color:#7a5616}.tag.n{background:#fde7e2;color:#9a3a28}
+html.print .term{background:#fff;color:#111;border:1px solid #999}
+html.print .term .ok,html.print .term .hd,html.print .term .dim{color:#111}
