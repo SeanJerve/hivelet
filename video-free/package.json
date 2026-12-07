@@ -1,0 +1,23 @@
+{
+  "name": "hivelet-demo",
+  "private": true,
+  "description": "Film B: the Hivelet demo film, a new edit of the same story. The app's own components rebuilt in React and animated with Remotion, with a synthesized score. Separate from video/ so nothing here can change Film A.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "score": "node capture/score.mjs",
+    "sfx": "node capture/sfx.mjs",
+    "stills": "node capture/stills.mjs",
+    "render": "remotion render src/index.ts HiveletDemo out/hivelet-free.mp4 --concurrency=4"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.529",
+    "@remotion/cli": "4.0.529",
+    "@remotion/renderer": "4.0.529",
+    "@types/react": "^19.3.0",
+    "lucide-react": "^1.48.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "remotion": "4.0.529",
+    "typescript": "^7.0.2"
+  }
+}

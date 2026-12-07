@@ -79,6 +79,12 @@ video/public/score.wav
 # installs and renders are not.
 video-free/node_modules/
 video-free/out/
+# Its generated audio and the assets copied from video/public/ (see video-free/SOURCES.md).
+video-free/public/sfx/
+video-free/public/score.wav
+video-free/public/fe-galang-building.webp
+video-free/public/icon-512.png
+video-free/public/floorplans/
 video/public/fe-galang-building.webp
 video/public/icon-512.png
 video/public/floorplans/
@@ -135,3 +141,12 @@ FINAL/_reviewer/
 /_CONSENT_FORMS (not in repo)/
 
 .vercel
+# The 3D demo film (video-demo/): source committed; installs, renders and generated or copied assets not.
+video-demo/node_modules/
+video-demo/out/
+video-demo/public/sfx/
+video-demo/public/score.wav
+video-demo/public/plans/
+video-demo/public/floorplans/
+video-demo/public/fe-galang-building.webp
+video-demo/public/icon-512.png

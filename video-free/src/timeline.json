@@ -1,0 +1,19 @@
+{
+  "fps": 30,
+  "bpm": 120,
+  "slow": 1.15,
+  "scenes": [
+    {"id": "open", "frames": 900},
+    {"id": "title", "frames": 180},
+    {"id": "ch-landlady", "frames": 60},
+    {"id": "overview", "frames": 300},
+    {"id": "rooms", "frames": 240},
+    {"id": "income", "frames": 420},
+    {"id": "ch-tenants", "frames": 60},
+    {"id": "tenant", "frames": 780},
+    {"id": "ch-guests", "frames": 60},
+    {"id": "guests", "frames": 840},
+    {"id": "proof", "frames": 240},
+    {"id": "end", "frames": 240}
+  ]
+}
