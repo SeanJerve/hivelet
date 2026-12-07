@@ -21,7 +21,7 @@ def jpeg(path, width):
     if im.width > width:
         im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
     buf = io.BytesIO()
-    im.save(buf, 'JPEG', quality=80, optimize=True)
+    im.save(buf, 'JPEG', quality=72, optimize=True, progressive=True)
     return 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
 
 
