@@ -48,7 +48,7 @@ body{overflow:hidden}
 /* Header: the mark, and where we are, in plain words */
 .top{position:absolute;left:120px;right:120px;top:60px;display:flex;align-items:center;justify-content:space-between}
 .word{display:flex;align-items:center;gap:14px;font-family:var(--sora);font-weight:600;font-size:30px;letter-spacing:-.02em}
-.where{font-size:22px;font-weight:600;color:var(--ink-faint)}
+.where{font-size:28px;font-weight:600;color:var(--ink-faint)}
 
 /* Content */
 .body{position:absolute;left:120px;right:120px;top:170px;bottom:140px;display:flex;flex-direction:column}
@@ -58,7 +58,7 @@ h1{font-family:var(--sora);font-weight:700;font-size:64px;line-height:1.08;lette
 .grow{flex:1;display:flex;flex-direction:column;justify-content:center}
 h2{font-family:var(--sora);font-weight:600;font-size:33px;letter-spacing:-.02em;line-height:1.15}
 p{font-size:28px;line-height:1.4;color:var(--ink-soft)}
-.lab{font-size:26px;line-height:1.35;color:var(--ink-soft)}
+.lab{font-size:28px;line-height:1.35;color:var(--ink-soft)}
 .num{font-family:var(--sora);font-weight:800;letter-spacing:-.05em;line-height:.95;font-variant-numeric:tabular-nums}
 .num small{font-size:.48em;opacity:.65;letter-spacing:-.03em;font-weight:700}
 .row{display:grid;gap:24px}
@@ -66,25 +66,39 @@ p{font-size:28px;line-height:1.4;color:var(--ink-soft)}
 .t{padding:32px 34px;display:flex;flex-direction:column;gap:12px}
 .ico{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);flex:none}
 .ico svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.problem{margin-top:auto;padding-top:16px;border-top:1px solid rgba(23,96,63,.12);font-size:25px;line-height:1.35;font-weight:600;color:var(--alert)}
+.problem{margin-top:auto;padding-top:16px;border-top:1px solid rgba(23,96,63,.12);font-size:28px;line-height:1.35;font-weight:600;color:var(--alert)}
 .key{display:flex;align-items:center;gap:20px;padding:26px 34px;font-size:30px;line-height:1.35;font-weight:600}
 .key i{width:48px;height:48px;border-radius:50%;background:var(--brand);display:grid;place-items:center;flex:none}
 .key i svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .key.glass.brand i{background:rgba(255,255,255,.2)}
 .shot{border-radius:22px;overflow:hidden;box-shadow:0 28px 60px -24px rgba(16,60,40,.36),0 0 0 1px rgba(23,96,63,.1)}
 .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
-.cap{font-size:24px;font-weight:600;margin-top:14px}
+.cap{font-size:28px;font-weight:600;margin-top:14px}
 .cap span{font-weight:400;color:var(--ink-faint)}
 .hl{color:var(--brand)}
 .note{color:var(--wait);font-weight:600}
 
 /* Footer: where the panel finds it in the paper */
-.foot{position:absolute;left:120px;right:120px;bottom:52px;display:flex;align-items:center;justify-content:space-between;font-size:21px;color:var(--ink-faint)}
+.foot{position:absolute;left:120px;right:120px;bottom:44px;display:flex;align-items:center;justify-content:space-between;font-size:22px;color:var(--ink-faint)}
 .src{margin-left:auto;display:flex;gap:28px;align-items:center}
 .pg{font-family:var(--sora);font-weight:600;min-width:30px;text-align:right}
 .dark .pg{color:#a9baaf}
 
 /* The end: two plain slides around the one we show only after the verdict */
+/* Objective slides: the label in bold, the objective itself in a formal serif, then this slide's heading */
+.objhd{padding-bottom:20px;border-bottom:2px solid rgba(23,96,63,.16);margin-bottom:22px}
+.olab{display:flex;align-items:center;justify-content:space-between}
+.olab>span:first-child{font-family:var(--sora);font-weight:700;font-size:38px;letter-spacing:-.02em;color:var(--brand)}
+.olab .word{font-size:28px;color:var(--ink)}
+.ost{font-family:Georgia,'Times New Roman',serif;font-size:31px;line-height:1.36;color:var(--ink);margin-top:8px}
+h1.sub{font-size:46px;letter-spacing:-.03em}
+.body.ob{top:52px;bottom:96px}
+.tbl{width:100%;border-collapse:collapse;font-size:28px}
+.tbl td{padding:12px 10px 12px 0;vertical-align:top;line-height:1.3}
+.tbl tr+tr td{border-top:1px solid rgba(23,96,63,.12)}
+.tbl .h td{color:var(--ink-faint);font-weight:600;border-bottom:2px solid rgba(23,96,63,.18)}
+.tbl .n{font-family:var(--sora);font-weight:700;white-space:nowrap;text-align:right}
+.tbl .d{display:block;color:var(--ink-soft);font-size:28px}
 .blank{display:none}
 .blank.on{display:block;background:linear-gradient(135deg,#0f1b15 0%,#17603f 55%,#3f9a6b 100%)}
 </style>
@@ -96,16 +110,16 @@ p{font-size:28px;line-height:1.4;color:var(--ink-soft)}
 <section class="slide dark" data-notes="Cuario opens; all five stand. Good afternoon. We are Group 4. Our capstone is Hivelet, a web-based apartment management system for the Fe Galang Da Silva Boarding House. Say each member's name once. Our adviser is Sir Jayvee Christopher Vibar, DIT.">
   <div style="position:absolute;left:120px;top:110px">{{mark:120}}</div>
   <div style="position:absolute;left:120px;top:300px;width:1500px">
-    <div style="font-size:24px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5fc28e">IT 124 Capstone Project 2 &middot; Final Defense</div>
+    <div style="font-size:28px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5fc28e">IT 124 Capstone Project 2 &middot; Final Defense</div>
     <div style="font-family:var(--sora);font-weight:700;font-size:150px;letter-spacing:-.06em;line-height:1;margin-top:22px">Hivelet</div>
-    <div style="font-size:38px;line-height:1.3;margin-top:22px;color:#cfe3d6;max-width:1350px">A Web-Based Apartment Management System for Fe Galang Da Silva Boarding House</div>
+    <div style="font-size:40px;line-height:1.3;margin-top:22px;color:#cfe3d6;max-width:1400px">A Web-Based Apartment Management System for Fe Galang Da Silva Boarding House</div>
   </div>
-  <div style="position:absolute;left:120px;right:120px;top:700px;display:flex;flex-wrap:wrap;gap:12px 40px;font-size:27px;font-weight:500">
-    <span>Rebancos, John Lloyd M.</span><span>Loterte, Eljohn Paulo C.</span><span>Napay, Victor Noel A.</span><span>Cuario, Sean Jerve Ll.</span><span>Relos, Kiel Hedrix V.</span>
+  <div style="position:absolute;left:120px;right:120px;top:710px;display:flex;flex-wrap:wrap;gap:14px 44px;font-size:30px;font-weight:500">
+    <span>Cuario, John Lloyd M.</span><span>Loterte, Eljohn Paulo C.</span><span>Napay, Victor Noel A.</span><span>Rebancos, Sean Jerve Ll.</span><span>Relos, Kiel Hedrix V.</span>
   </div>
-  <div style="position:absolute;left:120px;right:120px;bottom:80px;display:flex;justify-content:space-between;font-size:23px;color:#a9baaf">
+  <div style="position:absolute;left:120px;right:120px;bottom:72px;display:flex;justify-content:space-between;gap:40px;font-size:28px;color:#a9baaf">
     <span>Adviser: <b style="color:#eef5f0;font-weight:600">Jayvee Christopher Vibar, DIT</b></span>
-    <span>BS Information Technology &middot; Bicol University College of Science &middot; December 9, 2026</span>
+    <span>Bicol University College of Science &middot; December 9, 2026</span>
   </div>
 </section>
 
@@ -115,26 +129,28 @@ p{font-size:28px;line-height:1.4;color:var(--ink-soft)}
     <div class="shot" style="height:100%"><img src="{{img:building}}" alt="The boarding house" style="object-position:center"></div>
     <div style="display:flex;flex-direction:column;gap:24px">
       <h1>Our Client</h1>
-      <p style="margin-top:-6px">Fe Galang Da Silva Boarding House, Legazpi City, near Bicol University</p>
+      <p style="margin-top:-6px">The Fe Galang Da Silva Boarding House is in Legazpi City, near Bicol University.</p>
       <div class="glass t" style="flex-direction:row;align-items:center;gap:28px;margin-top:auto"><div class="num" style="font-size:96px;width:150px">33</div><div class="lab"><b style="color:var(--ink)">units for rent</b><br>rooms and apartments</div></div>
-      <div class="glass t" style="flex-direction:row;align-items:center;gap:28px"><div class="num" style="font-size:96px;width:150px">32</div><div class="lab"><b style="color:var(--ink)">occupied</b><br>when we gathered our data</div></div>
-      <div class="glass brand t" style="flex-direction:row;align-items:center;gap:28px"><div class="num" style="font-size:96px;width:150px">1</div><div class="lab"><b style="color:#fff">landlady runs it all</b><br>rent, expenses, repairs, inquiries</div></div>
+      <div class="glass t" style="flex-direction:row;align-items:center;gap:28px"><div class="num" style="font-size:96px;width:150px">32</div><div class="lab"><b style="color:var(--ink)">units occupied</b><br>when the data was gathered</div></div>
+      <div class="glass brand t" style="flex-direction:row;align-items:center;gap:28px"><div class="num" style="font-size:96px;width:150px">1</div><div class="lab"><b style="color:#fff">landlady manages it for the owner</b><br>rent, expenses, repairs and inquiries</div></div>
     </div>
   </div>
-  <div class="foot"><span>The landlady manages the property for the owner.</span><div class="src"><span>Source: Sections 1.1, 4.1</span><span class="pg"></span></div></div>
+  <div class="foot"><span></span><div class="src"><span>Source: Sections 1.1, 4.1</span><span class="pg"></span></div></div>
 </section>
 
-<section class="slide" data-notes="Cuario. Read the general objective, then the four specific objectives. Say who presents each: Rebancos, Objective 1; Loterte, Objective 2; Relos, Objective 3; Napay, Objective 4.">
+<section class="slide" data-notes="Cuario. Read the general objective, then the four specific objectives as written. Say who presents each: Rebancos, Objective 1; Loterte, Objective 2; Relos, Objective 3; Napay, Objective 4.">
   {{top:Introduction}}
-  <div class="body">
-    <h1>Objectives of the Study</h1>
-    <div class="lead"><b>General objective:</b> to design, develop and evaluate Hivelet, a web-based apartment management system for the boarding house.</div>
-    <div class="grow">
-      <div class="row c4">
-        <div class="glass t" style="min-height:380px"><div class="num hl" style="font-size:72px">1</div><h2>Analyze</h2><p>Study how tenants, money, requests and bookings were handled, and list what the system must do.</p></div>
-        <div class="glass t"><div class="num hl" style="font-size:72px">2</div><h2>Develop</h2><p>Build Hivelet with its six features.</p></div>
-        <div class="glass t"><div class="num hl" style="font-size:72px">3</div><h2>Pilot test</h2><p>Try it in real use: does it work, is it fast, does it hold up?</p></div>
-        <div class="glass t"><div class="num hl" style="font-size:72px">4</div><h2>Evaluate</h2><p>Rate its quality with an international standard, ISO/IEC 25010, and improve it.</p></div>
+  <div class="body" style="top:140px;bottom:96px">
+    <h1 style="font-size:52px">Objectives of the Study</h1>
+    <div class="lead" style="max-width:none;margin-top:12px;font-size:28px;font-family:Georgia,'Times New Roman',serif;color:var(--ink)"><b style="font-family:var(--sora)">General objective:</b> to address the mismatch between existing property management systems and the operational realities of small-scale, resource-constrained boarding houses by designing, developing, and evaluating Hivelet, a web-based apartment management system.</div>
+    <div class="grow" style="justify-content:flex-start;margin-top:22px">
+      <div class="glass" style="padding:8px 34px">
+        <table class="tbl" style="font-family:Georgia,'Times New Roman',serif;font-size:28px;color:var(--ink)">
+          <tr><td style="width:240px;font-family:var(--sora);font-weight:700;color:var(--brand)">Objective 1</td><td>{{objtext:1}}</td></tr>
+          <tr><td style="font-family:var(--sora);font-weight:700;color:var(--brand)">Objective 2</td><td>{{objtext:2}}</td></tr>
+          <tr><td style="font-family:var(--sora);font-weight:700;color:var(--brand)">Objective 3</td><td>{{objtext:3}}</td></tr>
+          <tr><td style="font-family:var(--sora);font-weight:700;color:var(--brand)">Objective 4</td><td>{{objtext:4}}</td></tr>
+        </table>
       </div>
     </div>
   </div>
@@ -144,99 +160,109 @@ p{font-size:28px;line-height:1.4;color:var(--ink-soft)}
 <section class="slide" data-notes="Cuario. We used the Agile method: build a working version, let real users try it, fix and improve, and repeat. Each bar is one week, and its height is how many changes we saved to the code that week; each saved change is called a commit. First, a working version from 24 July to 28 August, with her records moved in. The gap in early September, with no commits, is when we wrote the system design documents the course required, IT 124 Learning Module 01, System Design Refinement. Iteration 1, 12 September to 31 October, is the tallest part: we checked the system against its documents, put it online, tested it with the landlady and tenants, and ran the first evaluation. Iteration 2, from 1 November: we redesigned the screens and ran the second evaluation; it added no module. Hand over to Rebancos.">
   {{top:Introduction}}
   <div class="body">
-    <h1>How We Built It: the Agile Method</h1>
-    <div class="lead">Build a working version, let real users try it, fix and improve, then repeat. <b>Each bar is one week of saved changes to the code.</b></div>
+    <h1>Development Methodology: Agile</h1>
+    <div class="lead">In each iteration, the team built a working version, the users tried it, and their findings shaped the next version. <b>Each bar shows the commits saved to the code in one week.</b></div>
     <div class="grow">
       <div class="glass" style="padding:26px 30px 18px">{{commits}}</div>
     </div>
   </div>
-  <div class="foot"><span>Iteration 1: tested with the landlady and tenants, first evaluation. Iteration 2: screens redesigned, second evaluation.</span><div class="src"><span>Source: Section 3.2, Figure 3-10</span><span class="pg"></span></div></div>
+  <div class="foot"><span></span><div class="src"><span>Source: Section 3.2, Figure 3-10</span><span class="pg"></span></div></div>
 </section>
 
-<!-- ============ REBANCOS: OBJECTIVE 1 (slides 5 to 7) ============ -->
+<!-- ============ REBANCOS: OBJECTIVE 1 (slides 5 to 8) ============ -->
 
-<section class="slide" data-notes="Rebancos, Objective 1. We interviewed the landlady, watched how she works, and went through her Excel file. The objective names four areas: tenants, money, requests and bookings. Go left to right: how each area was handled, and the problem in red. Land the bottom line: each area kept its own record, and nothing connected them.">
-  {{top:Objective 1 &middot; Analyze}}
-  <div class="body">
-    <h1>Objective 1: How It Was Managed Before</h1>
-    <div class="lead">From interviews with the landlady, watching her work, and her Excel file.</div>
+<section class="slide" data-notes="Rebancos, Objective 1. Read the objective once. We interviewed the landlady, observed how she works, and went through her Excel file. The objective names four areas: tenants, money, requests and bookings. Go left to right: how each area was handled, and the problem in red. Land the bottom line: each area kept its own record, and nothing connected them.">
+  <div class="body ob">
+    {{obj:1}}
+    <h1 class="sub">Management Practices Before Hivelet</h1>
+    <div class="lead" style="margin-top:8px;max-width:none">Based on interviews with the landlady, observation of her work, and her Excel file, <b>each area kept its own record, and nothing connected them.</b></div>
     <div class="grow">
       <div class="row c4">
-        <div class="glass t" style="min-height:440px"><div class="ico">{{i:users}}</div><h2>Tenants</h2><p>Details kept in the income sheet and in her memory.</p><div class="problem">No single record of who lives where, or since when</div></div>
-        <div class="glass t"><div class="ico">{{i:sheet}}</div><h2>Money</h2><p>Rent in cash. Excel typed by hand on a USB flash drive; invoices in a paper book.</p><div class="problem">Manual totals; that one file is the only copy</div></div>
-        <div class="glass t"><div class="ico">{{i:wrench}}</div><h2>Repairs</h2><p>Sent by messaging app or said in person.</p><div class="problem">Not recorded, so no way to follow one to the end</div></div>
-        <div class="glass t"><div class="ico">{{i:chat}}</div><h2>Inquiries</h2><p>Facebook, referrals, text messages and walk-ins.</p><div class="problem">No record of inquiries, or which unit they were about</div></div>
+        <div class="glass t"><div class="ico">{{i:users}}</div><h2>Tenants</h2><p>Details were kept in the income sheet and in her memory.</p><div class="problem">No single record of who lives where, or since when</div></div>
+        <div class="glass t"><div class="ico">{{i:sheet}}</div><h2>Money</h2><p>Rent was paid in cash, typed into Excel on a USB flash drive, and invoiced in a paper book.</p><div class="problem">Totals were manual, and that one file was the only copy</div></div>
+        <div class="glass t"><div class="ico">{{i:wrench}}</div><h2>Repairs</h2><p>Requests came by messaging app or in person.</p><div class="problem">Requests were not recorded, so none could be followed to the end</div></div>
+        <div class="glass t"><div class="ico">{{i:chat}}</div><h2>Inquiries</h2><p>They came through Facebook, referrals, text messages and walk-ins.</p><div class="problem">No record of inquiries, or of the unit each was about</div></div>
       </div>
     </div>
   </div>
-  <div class="foot"><span style="font-size:24px;color:var(--ink)"><b>Each area kept its own record, and nothing connected them.</b></span><div class="src"><span>Source: Table 4-1, Figure 4-1</span><span class="pg"></span></div></div>
+  <div class="foot"><span></span><div class="src"><span>Source: Table 4-1, Figure 4-1</span><span class="pg"></span></div></div>
 </section>
 
-<section class="slide" data-notes="Rebancos. When we moved her Excel records from January 2024 to July 2026 into Hivelet, we found what the spreadsheet had hidden. 937 income entries: one row per payment in her Monthly Income sheet. 402 of them, 43 percent, had no deposit and no anniversary date, which is the day of the month a tenant's rent period starts. Five invoice numbers from her paper invoice book were each written on two different payments. From all this we listed 44 functional requirements, the things the system must do, and 49 business rules, such as how a bill is computed, each traced to the part of the system that meets it. Next slide: where these numbers come from.">
-  {{top:Objective 1 &middot; Analyze}}
-  <div class="body">
-    <h1>Objective 1: What Her Own Records Showed</h1>
-    <div class="lead">We moved her Excel records, January 2024 to July 2026, into Hivelet.</div>
+<section class="slide" data-notes="Rebancos. When we moved her Excel records from January 2024 to July 2026 into Hivelet, we found what the spreadsheet had hidden. 937 income entries: one row per payment in her Monthly Income sheet. 402 of them, 43 percent, had no deposit and no anniversary date, which is the day of the month a tenant's rent period starts. Five invoice numbers from her paper invoice book were each written on two different payments. From all this we listed 44 functional requirements, the things the system must do, and 49 business rules, such as how a bill is computed, each traced to the part of the system that meets it. The next two slides show where these numbers come from.">
+  <div class="body ob">
+    {{obj:1}}
+    <h1 class="sub">Findings from Her Records</h1>
+    <div class="lead" style="margin-top:8px;max-width:none">The team moved her Excel records from January 2024 to July 2026 into Hivelet and found the following.</div>
     <div class="grow">
       <div class="row c3">
-        <div class="glass t" style="min-height:300px"><div class="num" style="font-size:110px">937</div><p><b style="color:var(--ink)">income entries</b> moved in</p></div>
-        <div class="glass t"><div class="num note" style="font-size:110px">43<small>%</small></div><p><b style="color:var(--ink)">402 of them</b> had no deposit and no rent start day</p></div>
-        <div class="glass t"><div class="num" style="font-size:110px;color:var(--alert)">5</div><p><b style="color:var(--ink)">invoice numbers</b> each used for two different payments</p></div>
+        <div class="glass t"><div class="num" style="font-size:100px">937</div><p><b style="color:var(--ink)">income entries</b> were moved into Hivelet.</p></div>
+        <div class="glass t"><div class="num note" style="font-size:100px">402</div><p><b style="color:var(--ink)">of them (43%)</b> had no deposit and no anniversary date, the day a tenant&rsquo;s rent period begins.</p></div>
+        <div class="glass t"><div class="num" style="font-size:100px;color:var(--alert)">5</div><p><b style="color:var(--ink)">invoice numbers</b> were each used for two different payments.</p></div>
       </div>
-      <div class="glass brand key" style="margin-top:28px"><i>{{i:check}}</i><span>From this: <span style="color:#9fdcbb">44 requirements</span> and 49 business rules, each traced to the part of the system that meets it.</span></div>
+      <div class="glass brand key" style="margin-top:24px"><i>{{i:check}}</i><span>From these findings, the team defined <span style="color:#9fdcbb">44 functional requirements</span> and 49 business rules, each traced to the part of the system that meets it.</span></div>
     </div>
   </div>
-  <div class="foot"><span>Rent start day: the paper calls it the anniversary date.</span><div class="src"><span>Source: Section 4.1, Table 4-2</span><span class="pg"></span></div></div>
+  <div class="foot"><span></span><div class="src"><span>Source: Section 4.1, Table 4-2</span><span class="pg"></span></div></div>
 </section>
 
-<section class="slide" data-notes="Rebancos. This is where those numbers come from. Left: her Monthly Income sheet has one row per payment: the unit, the date paid, the invoice number, the month it pays for, the rent and the water. Two columns at the end describe the tenancy: Anniv Date, the day of the month the tenant's rent period starts, and Deposit. In 402 of the 937 rows both are empty, so for those payments only her memory says when the tenant's month starts or what deposit was paid. All 937 rows are now in Hivelet's Monthly Income, month by month, and our ledger check counts these 402 on every run. Right: the five invoice numbers from her paper invoice book that each appear on two payment rows. Three are the same tenant in two consecutive months; one is a single payment filed under two units; and INV#4813 was written for two different tenants on the same day. We did not correct them, because only her invoice book can say which row is right. Hivelet now refuses a second receipt with the same invoice number for the same unit and month. Objective 1 achieved. Hand over to Loterte.">
-  {{top:Objective 1 &middot; Analyze}}
-  <div class="body" style="top:160px">
-    <h1>Objective 1: Her Records, Shown</h1>
+<section class="slide" data-notes="Rebancos. This is where the 402 comes from. Her Monthly Income sheet has one row per payment: the unit, the date paid, the invoice number, the month it pays for, the rent and the water. Two columns at the end describe the tenancy: Anniv Date, the day of the month the tenant's rent period starts, and Deposit. In 402 of the 937 rows both are empty, so for those payments only her memory says when the tenant's month starts or what deposit was paid. All 937 rows are now in Hivelet's Monthly Income, month by month, and our ledger check counts these 402 on every run.">
+  <div class="body ob">
+    {{obj:1}}
+    <h1 class="sub">Her Records: the Monthly Income Sheet</h1>
+    <div class="lead" style="margin-top:8px;max-width:none">Her income sheet has one row for each payment. The last two columns describe the tenancy.</div>
     <div class="grow">
-      <div class="row" style="grid-template-columns:1.05fr 1fr;gap:28px">
-        <div class="glass t" style="padding:30px 32px">
-          <h2>Her income sheet: one row per payment</h2>
-          <table style="width:100%;border-collapse:collapse;font-size:20px;margin-top:10px;text-align:center">
-            <tr style="color:var(--ink-faint)"><td style="padding:8px 4px;border-bottom:1px solid rgba(23,96,63,.18)">Unit</td><td style="border-bottom:1px solid rgba(23,96,63,.18)">Date paid</td><td style="border-bottom:1px solid rgba(23,96,63,.18)">Invoice #</td><td style="border-bottom:1px solid rgba(23,96,63,.18)">Rent for</td><td style="border-bottom:1px solid rgba(23,96,63,.18)">Rent, water</td><td style="border-bottom:1px solid rgba(23,96,63,.18);background:var(--wait-soft);color:var(--wait);font-weight:700">Anniv date</td><td style="border-bottom:1px solid rgba(23,96,63,.18);background:var(--wait-soft);color:var(--wait);font-weight:700">Deposit</td></tr>
-            <tr><td style="padding:10px 4px">unit</td><td>date</td><td>INV#</td><td>month</td><td>&#8369;</td><td style="background:var(--wait-soft);color:var(--wait);font-weight:700">empty</td><td style="background:var(--wait-soft);color:var(--wait);font-weight:700">empty</td></tr>
-          </table>
-          <div style="display:flex;align-items:baseline;gap:22px;margin-top:22px"><div class="num note" style="font-size:96px">402</div><p><b style="color:var(--ink)">of 937 rows</b> have both columns empty: no record of when the tenant&rsquo;s month starts, or what deposit was paid</p></div>
-          <p style="font-size:23px;margin-top:auto;padding-top:14px;border-top:1px solid rgba(23,96,63,.12)">All 937 rows are in Hivelet&rsquo;s Monthly Income, January 2024 to July 2026. Our ledger check counts the 402 on every run.</p>
-        </div>
-        <div class="glass t" style="padding:30px 32px">
-          <h2>5 invoice numbers, each on two payments</h2>
-          <table style="width:100%;border-collapse:collapse;font-size:22px;margin-top:8px">
-            <tr style="color:var(--ink-faint);font-size:19px"><td style="padding:6px 0;border-bottom:1px solid rgba(23,96,63,.18)">Invoice</td><td style="border-bottom:1px solid rgba(23,96,63,.18)">Unit</td><td style="border-bottom:1px solid rgba(23,96,63,.18)">The two payments</td></tr>
-            <tr><td style="padding:11px 0;font-family:var(--sora);font-weight:700">4726</td><td>1b</td><td>same tenant, two consecutive months</td></tr>
-            <tr style="border-top:1px solid rgba(23,96,63,.1)"><td style="padding:11px 0;font-family:var(--sora);font-weight:700">4772</td><td>2f</td><td>same tenant, two consecutive months</td></tr>
-            <tr style="border-top:1px solid rgba(23,96,63,.1)"><td style="padding:11px 0;font-family:var(--sora);font-weight:700">4774</td><td>3g, 3f</td><td>one payment, filed under two units</td></tr>
-            <tr style="border-top:1px solid rgba(23,96,63,.1);color:var(--alert)"><td style="padding:11px 0;font-family:var(--sora);font-weight:700">4813</td><td>2a, 3a</td><td><b>two different tenants, the same day</b></td></tr>
-            <tr style="border-top:1px solid rgba(23,96,63,.1)"><td style="padding:11px 0;font-family:var(--sora);font-weight:700">5165</td><td>1a</td><td>same tenant, two consecutive months</td></tr>
-          </table>
-          <p style="font-size:23px;margin-top:auto;padding-top:14px;border-top:1px solid rgba(23,96,63,.12)">Kept as she wrote them. Hivelet now refuses a repeated invoice number for the same unit and month.</p>
-        </div>
+      <div class="glass" style="padding:14px 34px">
+        <table class="tbl" style="text-align:center">
+          <tr class="h"><td>Unit</td><td>Date paid</td><td>Invoice no.</td><td>Rent for</td><td>Rent, water</td><td style="background:var(--wait-soft);color:var(--wait);font-weight:700">Anniversary date</td><td style="background:var(--wait-soft);color:var(--wait);font-weight:700">Deposit</td></tr>
+          <tr><td>unit</td><td>date</td><td>INV#</td><td>month</td><td>&#8369;</td><td style="background:var(--wait-soft);color:var(--wait);font-weight:700">empty</td><td style="background:var(--wait-soft);color:var(--wait);font-weight:700">empty</td></tr>
+        </table>
       </div>
+      <div style="display:flex;align-items:center;gap:36px;margin-top:26px">
+        <div class="num note" style="font-size:110px">402</div>
+        <p style="font-size:30px"><b style="color:var(--ink)">of the 937 rows have both columns empty.</b> For those payments, there is no record of when the tenant&rsquo;s month begins or what deposit was paid.</p>
+      </div>
+      <div class="glass brand key" style="margin-top:22px"><i>{{i:check}}</i><span>All 937 rows are now in Hivelet&rsquo;s Monthly Income, and the ledger check counts the 402 on every run.</span></div>
     </div>
   </div>
-  <div class="foot"><span class="hl" style="font-weight:600;font-size:24px">Objective 1 achieved: the practices analyzed; every gap traced to a requirement.</span><div class="src"><span>Layout, not her data &middot; Source: Section 4.1.1, Table 4-8</span><span class="pg"></span></div></div>
+  <div class="foot"><span></span><div class="src"><span>Column layout only, not her data &middot; Source: Section 4.1.1, Table 4-8</span><span class="pg"></span></div></div>
 </section>
 
-<!-- ============ LOTERTE: OBJECTIVE 2 (slides 8 and 9) ============ -->
-
-<section class="slide" data-notes="Loterte, Objective 2. Hivelet is web-based: it opens in any browser, on a phone or a computer. Six features, one sentence each. GCash works end to end in Adyen's test environment and takes no real money; going live needs the owner's merchant documents. A GCash payment counts only after the landlady verifies it.">
-  {{top:Objective 2 &middot; Develop}}
-  <div class="body">
-    <h1>Objective 2: What Hivelet Does</h1>
-    <div class="lead">A website that opens on any phone or computer. Six features:</div>
+<section class="slide" data-notes="Rebancos. These are the five invoice numbers from her paper invoice book that each appear on two payment rows. Three are the same tenant in two consecutive months; one is a single payment filed under two units; and INV#4813 was written for two different tenants on the same day. We did not correct them, because only her invoice book can say which row is right. Hivelet now refuses a second receipt with the same invoice number for the same unit and month. Objective 1 achieved: the practices were analyzed and every gap was traced to a requirement. Hand over to Loterte.">
+  <div class="body ob">
+    {{obj:1}}
+    <h1 class="sub">Her Records: Invoice Numbers Used Twice</h1>
+    <div class="lead" style="margin-top:8px;max-width:none">Five invoice numbers from her paper invoice book each appear on two payment rows.</div>
     <div class="grow">
-      <div class="row c3">
-        <div class="glass t" style="min-height:250px"><div style="display:flex;gap:18px;align-items:center"><div class="ico">{{i:users}}</div><h2>Tenants and rooms</h2></div><p>Who lives where, and every rent change</p></div>
-        <div class="glass t"><div style="display:flex;gap:18px;align-items:center"><div class="ico">{{i:cal}}</div><h2>Booking</h2></div><p>Visitors see the units and send an inquiry; the landlady answers and may mark a unit Reserved</p></div>
-        <div class="glass t"><div style="display:flex;gap:18px;align-items:center"><div class="ico">{{i:wallet}}</div><h2>Income and expenses</h2></div><p>In the same layout as her Excel file, and downloadable to Excel</p></div>
-        <div class="glass t" style="min-height:250px"><div style="display:flex;gap:18px;align-items:center"><div class="ico">{{i:card}}</div><h2>Optional GCash</h2></div><p>Works end to end in Adyen&rsquo;s test environment; takes no real money</p></div>
-        <div class="glass t"><div style="display:flex;gap:18px;align-items:center"><div class="ico">{{i:wrench}}</div><h2>Repair requests</h2></div><p>Tenants send one with a photo, follow it, and are notified when it is done</p></div>
-        <div class="glass t"><div style="display:flex;gap:18px;align-items:center"><div class="ico">{{i:phone}}</div><h2>Own view, installable</h2></div><p>Each person sees only their part; installs on a phone like an app</p></div>
+      <div class="glass" style="padding:10px 34px">
+        <table class="tbl">
+          <tr class="h"><td style="width:230px">Invoice no.</td><td style="width:220px">Unit</td><td>The two payments</td></tr>
+          <tr><td class="n" style="text-align:left">4726</td><td>1b</td><td>The same tenant, in two consecutive months</td></tr>
+          <tr><td class="n" style="text-align:left">4772</td><td>2f</td><td>The same tenant, in two consecutive months</td></tr>
+          <tr><td class="n" style="text-align:left">4774</td><td>3g and 3f</td><td>One payment, filed under two units</td></tr>
+          <tr style="color:var(--alert)"><td class="n" style="text-align:left">4813</td><td>2a and 3a</td><td><b>Two different tenants, on the same day</b></td></tr>
+          <tr><td class="n" style="text-align:left">5165</td><td>1a</td><td>The same tenant, in two consecutive months</td></tr>
+        </table>
+      </div>
+      <div class="glass brand key" style="margin-top:22px"><i>{{i:check}}</i><span>The rows are kept as she wrote them. Hivelet now refuses a repeated invoice number for the same unit and month.</span></div>
+    </div>
+  </div>
+  <div class="foot"><span></span><div class="src"><span>Source: Section 4.1.1, Table 4-8</span><span class="pg"></span></div></div>
+</section>
+
+<!-- ============ LOTERTE: OBJECTIVE 2 (slides 9 and 10) ============ -->
+
+<section class="slide" data-notes="Loterte, Objective 2. Read the objective once. Hivelet is web-based: it opens in any browser, on a phone or a computer. Six features, one sentence each, in the order the objective names them. GCash works end to end in Adyen's test environment and takes no real money; going live needs the owner's merchant documents. A GCash payment counts only after the landlady verifies it.">
+  <div class="body ob">
+    {{obj:2}}
+    <h1 class="sub">Features of Hivelet</h1>
+    <div class="grow" style="margin-top:6px">
+      <div class="row c3" style="gap:20px">
+        <div class="glass t" style="padding:24px 28px"><div style="display:flex;gap:16px;align-items:center"><div class="ico">{{i:users}}</div><h2 style="font-size:30px">Tenants and rooms</h2></div><p>Records who lives in each unit and every change in rent.</p></div>
+        <div class="glass t" style="padding:24px 28px"><div style="display:flex;gap:16px;align-items:center"><div class="ico">{{i:cal}}</div><h2 style="font-size:30px">Booking</h2></div><p>Visitors send an inquiry; the landlady replies and may reserve the unit.</p></div>
+        <div class="glass t" style="padding:24px 28px"><div style="display:flex;gap:16px;align-items:center"><div class="ico">{{i:wallet}}</div><h2 style="font-size:30px">Income and expenses</h2></div><p>Kept in her Excel layout, and exportable to Excel.</p></div>
+        <div class="glass t" style="padding:24px 28px"><div style="display:flex;gap:16px;align-items:center"><div class="ico">{{i:card}}</div><h2 style="font-size:30px">Optional GCash</h2></div><p>Works end to end in Adyen&rsquo;s test environment; takes no real money.</p></div>
+        <div class="glass t" style="padding:24px 28px"><div style="display:flex;gap:16px;align-items:center"><div class="ico">{{i:wrench}}</div><h2 style="font-size:30px">Repair requests</h2></div><p>Tenants send a request with a photo and are notified when it is done.</p></div>
+        <div class="glass t" style="padding:24px 28px"><div style="display:flex;gap:16px;align-items:center"><div class="ico">{{i:phone}}</div><h2 style="font-size:30px">Access and PWA</h2></div><p>Each user sees only their own records; it installs on a phone.</p></div>
       </div>
     </div>
   </div>
@@ -244,148 +270,150 @@ p{font-size:28px;line-height:1.4;color:var(--ink-soft)}
 </section>
 
 <section class="slide" data-notes="Loterte. Four of the landlady's screens on a computer, and the tenant's on a phone. Top left, Monthly Income, in the same layout as her Excel file, with a GCash payment waiting for her to verify. Top right, Rooms and rates: every unit, its tenant and its rent. Bottom left, Repairs: each request from sent to done. Bottom right, the public website, where a person looking for a room sends an inquiry without an account. Right, a tenant's phone: the amount due and Pay with GCash. These are the paper's own figures, with sample names and amounts. Objective 2 achieved: all six features were built and are used with her real records; the GCash payment works in Adyen's test environment and is the one not used with real money. We will show it live after the presentation. Hand over to Relos.">
-  {{top:Objective 2 &middot; Develop}}
-  <div class="body" style="top:150px;bottom:110px">
-    <h1>Objective 2: What It Looks Like</h1>
-    <div class="grow">
-      <div style="display:flex;justify-content:center;gap:34px;align-items:center">
-        <div style="display:grid;grid-template-columns:466px 466px;gap:18px 28px">
-          <div><div class="shot" style="width:466px;aspect-ratio:2000/1318"><img src="{{img:income}}" alt="Monthly Income"></div><div class="cap" style="font-size:22px;margin-top:10px">Monthly Income <span>&middot; her Excel layout</span></div></div>
-          <div><div class="shot" style="width:466px;aspect-ratio:2000/1318"><img src="{{img:rooms}}" alt="Rooms and rates"></div><div class="cap" style="font-size:22px;margin-top:10px">Rooms and rates <span>&middot; every unit and its rent</span></div></div>
-          <div><div class="shot" style="width:466px;aspect-ratio:2000/1318"><img src="{{img:repairs}}" alt="Repairs"></div><div class="cap" style="font-size:22px;margin-top:10px">Repairs <span>&middot; from sent to done</span></div></div>
-          <div><div class="shot" style="width:466px;aspect-ratio:2000/1318"><img src="{{img:catalogue}}" alt="Public website"></div><div class="cap" style="font-size:22px;margin-top:10px">Public website <span>&middot; inquire without an account</span></div></div>
+  <div class="body ob">
+    {{obj:2}}
+    <h1 class="sub">Screens of Hivelet</h1>
+    <div class="grow" style="margin-top:4px">
+      <div style="display:flex;justify-content:center;gap:34px;align-items:flex-start">
+        <div style="display:grid;grid-template-columns:400px 400px;gap:12px 26px">
+          <div><div class="shot" style="width:400px;aspect-ratio:2000/1318"><img src="{{img:income}}" alt="Monthly Income"></div><div class="cap" style="margin-top:6px">Monthly Income</div></div>
+          <div><div class="shot" style="width:400px;aspect-ratio:2000/1318"><img src="{{img:rooms}}" alt="Rooms and rates"></div><div class="cap" style="margin-top:6px">Rooms and rates</div></div>
+          <div><div class="shot" style="width:400px;aspect-ratio:2000/1318"><img src="{{img:repairs}}" alt="Repairs"></div><div class="cap" style="margin-top:6px">Repair requests</div></div>
+          <div><div class="shot" style="width:400px;aspect-ratio:2000/1318"><img src="{{img:catalogue}}" alt="Public website"></div><div class="cap" style="margin-top:6px">Public website</div></div>
         </div>
-        <div><div style="height:640px;display:flex;justify-content:center"><img src="{{img:phone_tight}}" alt="Tenant portal on a phone" style="height:100%;border-radius:44px;filter:drop-shadow(0 24px 40px rgba(16,60,40,.3))"></div><div class="cap" style="font-size:22px;margin-top:10px">A tenant, on a phone <span>&middot; amount due</span></div></div>
+        <div><div style="height:560px;display:flex;justify-content:center"><img src="{{img:phone_tight}}" alt="Tenant portal on a phone" style="height:100%;border-radius:40px;filter:drop-shadow(0 24px 40px rgba(16,60,40,.3))"></div><div class="cap" style="margin-top:6px;text-align:center">A tenant&rsquo;s phone</div></div>
       </div>
     </div>
   </div>
-  <div class="foot" style="bottom:44px"><span class="hl" style="font-weight:600;font-size:24px">Objective 2 achieved: all six features built; all but GCash in use with real records.</span><div class="src"><span>Sample names and amounts &middot; Source: Figures 4-3 to 4-7</span><span class="pg"></span></div></div>
+  <div class="foot"><span></span><div class="src"><span>Sample names and amounts &middot; Source: Figures 4-3 to 4-7</span><span class="pg"></span></div></div>
 </section>
 
-<!-- ============ RELOS: OBJECTIVE 3 (slides 10 and 11) ============ -->
+<!-- ============ RELOS: OBJECTIVE 3 (slides 11 and 12) ============ -->
 
-<section class="slide" data-notes="Relos, Objective 3. Pilot testing means using the system in real conditions to check that it works before it is fully relied on. 82 of 83 tests passed, 98.8 percent, above the course standard of 90 percent, and no critical defect was found. The 83 are four kinds of test added together: 20 automatic check suites, 25 steps of the landlady's walkthrough, 34 tenant tasks, and 4 tests of everyone using it at once. 20 plus 25 plus 34 plus 4 is 83. Each suite is a program that reads the live system and runs many checks, for example 78 access checks and 490 comparisons of the Excel reports with the database. Eight planned steps were not performed on the day, so they are not counted at all: five in the walkthrough and three in simultaneous use. The one failure is walkthrough step 23b: we cut the internet on purpose, and the money tiles showed 0 pesos instead of a dash, which could be read as she collected nothing. We fixed it, and it passed when re-tested on the landlady's laptop on 13 October. We still report 82 of 83, because the table records each test as it ran on the day.">
-  {{top:Objective 3 &middot; Pilot test}}
-  <div class="body" style="top:160px">
-    <h1>Objective 3: Pilot Testing Results</h1>
-    <div class="lead" style="margin-top:12px">Pilot testing: using it in real conditions to check that it works.</div>
+<section class="slide" data-notes="Relos, Objective 3. Read the objective once. Pilot testing means using the system in real conditions to check that it works before it is fully relied on. On testing day, 30 September, 82 of 83 tests passed, 98.8 percent, above the course standard of 90 percent, and no critical defect was found. The 83 are four kinds of test added together: 20 automatic check suites, 25 steps of the landlady's walkthrough, 34 tenant tasks, and 4 tests of everyone using it at once. 20 plus 25 plus 34 plus 4 is 83. Each suite is a program that reads the live system and runs many checks, for example 78 access checks and 490 comparisons of the Excel reports with the database. Eight planned steps were not performed on the day, so they are not counted at all: five in the walkthrough and three in simultaneous use. The one failure is walkthrough step 23b: we cut the internet on purpose, and the money tiles showed 0 pesos instead of a dash, which could be read as she collected nothing. We fixed it, and it passed when re-tested on the landlady's laptop on 13 October. We still report 82 of 83, because Table 4-12 records each test as it ran on testing day; the re-test is reported separately, in Table 4-20.">
+  <div class="body ob">
+    {{obj:3}}
+    <h1 class="sub">Pilot Testing Results</h1>
+    <div class="lead" style="margin-top:8px;max-width:none">On testing day, 30 September 2026, the landlady and tenants used Hivelet in real conditions.</div>
     <div class="grow">
-      <div style="display:grid;grid-template-columns:520px 1fr;gap:28px">
-        <div class="glass brand t" style="justify-content:center;padding:40px">
-          <div class="num" style="font-size:140px">82<small> of 83</small></div>
-          <div style="font-size:31px;font-weight:600;margin-top:16px">tests passed: 98.8%</div>
-          <div class="lab" style="margin-top:4px">The passing mark is 90%. No critical defect.</div>
-          <div class="lab" style="margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.2)">83 = 20 + 25 + 34 + 4. The 8 steps not performed on the day are not counted.</div>
+      <div style="display:grid;grid-template-columns:470px 1fr;gap:26px">
+        <div class="glass brand t" style="justify-content:center;padding:34px">
+          <div class="num" style="font-size:130px">82<small> of 83</small></div>
+          <div style="font-size:32px;font-weight:600;margin-top:12px">tests passed (98.8%)</div>
+          <div class="lab" style="margin-top:6px">The passing mark is 90%. No critical defect was found.</div>
+          <div class="lab" style="margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2)">83 = 20 + 25 + 34 + 4</div>
         </div>
-        <div class="glass" style="padding:8px 36px">
-          <table style="width:100%;border-collapse:collapse;font-size:27px">
-            <tr style="border-bottom:1px solid rgba(23,96,63,.12)"><td style="padding:15px 0">Automatic check suites, run on the live system<div style="font-size:20px;color:var(--ink-faint)">each runs many checks, e.g. 78 access checks, 490 report comparisons</div></td><td style="text-align:right;font-family:var(--sora);font-weight:700;white-space:nowrap">20 of 20</td></tr>
-            <tr style="border-bottom:1px solid rgba(23,96,63,.12)"><td style="padding:15px 0">The landlady&rsquo;s walkthrough of every function that saves data<div style="font-size:20px;color:var(--ink-faint)">30 steps planned; 5 not performed, not counted</div></td><td style="text-align:right;font-family:var(--sora);font-weight:700;white-space:nowrap;color:var(--alert)">24 of 25</td></tr>
-            <tr style="border-bottom:1px solid rgba(23,96,63,.12)"><td style="padding:15px 0">Tenants&rsquo; everyday tasks, on their own phones<div style="font-size:20px;color:var(--ink-faint)">3 tenants; 31 of the 34 done without help</div></td><td style="text-align:right;font-family:var(--sora);font-weight:700;white-space:nowrap">34 of 34</td></tr>
-            <tr><td style="padding:15px 0">Landlady and tenants at the same time<div style="font-size:20px;color:var(--ink-faint)">7 planned; 3 not performed, not counted</div></td><td style="text-align:right;font-family:var(--sora);font-weight:700;white-space:nowrap">4 of 4</td></tr>
+        <div class="glass" style="padding:4px 32px">
+          <table class="tbl">
+            <tr><td>Automatic check suites on the live system</td><td class="n">20 of 20</td></tr>
+            <tr><td>The landlady&rsquo;s walkthrough of every function that saves data</td><td class="n" style="color:var(--alert)">24 of 25</td></tr>
+            <tr><td>Tenants&rsquo; everyday tasks, on their own phones</td><td class="n">34 of 34</td></tr>
+            <tr><td>The landlady and tenants using it at the same time</td><td class="n">4 of 4</td></tr>
+            <tr><td colspan="2" style="color:var(--ink-soft)">Eight planned steps were not performed on the day and are not counted.</td></tr>
           </table>
         </div>
       </div>
-      <div class="glass" style="margin-top:22px;padding:20px 32px;font-size:25px;line-height:1.35;background:var(--alert-soft)"><b style="color:var(--alert)">The 1 failure, walkthrough step 23b:</b> with the internet cut on purpose, the money tiles showed &#8369;0 instead of &ldquo;&mdash;&rdquo;, which reads as &ldquo;nothing collected&rdquo;. Fixed; passed on re-test, 13 October.</div>
+      <div class="glass" style="margin-top:18px;padding:18px 30px;font-size:28px;line-height:1.35;background:var(--alert-soft)"><b style="color:var(--alert)">The one failure, step 23b:</b> with the internet cut on purpose, the income tiles showed &#8369;0 instead of a dash. It was fixed and passed its re-test on 13 October. The result stays 82 of 83 because Table 4-12 records each test as it ran on testing day.</div>
     </div>
   </div>
   <div class="foot"><span></span><div class="src"><span>Source: Tables 4-8, 4-12, 4-20</span><span class="pg"></span></div></div>
 </section>
 
 <section class="slide" data-notes="Relos. Speed: the slowest page, the tenant's first page on a phone, opened in 3.05 seconds. Many users: 12 simulated users at once sent 1,085 requests and none failed; these were simulated by a script, not people. No internet: the installed app opened on all 10 pages tried. Ease of use: tenants finished 31 of 34 tasks without help, 91 percent, and 94 percent after the redesign; help was needed mostly at the first sign-in. Objective 3 achieved. Hand over to Napay.">
-  {{top:Objective 3 &middot; Pilot test}}
-  <div class="body">
-    <h1>Objective 3: Speed, Offline Use and Ease of Use</h1>
+  <div class="body ob">
+    {{obj:3}}
+    <h1 class="sub">Responsiveness and Operational Performance</h1>
+    <div class="lead" style="margin-top:8px;max-width:none">The pilot test also measured speed, simultaneous use, offline use and ease of use.</div>
     <div class="grow">
       <div class="row c4">
-        <div class="glass t" style="min-height:380px"><div class="lab" style="font-weight:600">Speed</div><div class="num" style="font-size:96px;margin-top:10px">3.05<small> sec</small></div><p>the slowest page to open on a phone</p></div>
-        <div class="glass t"><div class="lab" style="font-weight:600">Many users at once</div><div class="num" style="font-size:96px;margin-top:10px">0<small> failed</small></div><p>of 1,085 requests from 12 simulated users</p></div>
-        <div class="glass t"><div class="lab" style="font-weight:600">No internet</div><div class="num" style="font-size:96px;margin-top:10px">10<small> of 10</small></div><p>pages still opened in the installed app</p></div>
-        <div class="glass brand t"><div class="lab" style="font-weight:600">Ease of use</div><div class="num" style="font-size:96px;margin-top:10px">91<small>%</small></div><p>of tenant tasks done without help; 94% after the redesign</p></div>
+        <div class="glass t"><div class="lab" style="font-weight:700;color:var(--ink)">Speed</div><div class="num" style="font-size:92px;margin-top:8px">3.05<small> sec</small></div><p>The slowest page opened on a phone in 3.05 seconds.</p></div>
+        <div class="glass t"><div class="lab" style="font-weight:700;color:var(--ink)">Simultaneous users</div><div class="num" style="font-size:92px;margin-top:8px">0<small> failed</small></div><p>None of 1,085 requests from 12 simulated users failed.</p></div>
+        <div class="glass t"><div class="lab" style="font-weight:700;color:var(--ink)">Offline use</div><div class="num" style="font-size:92px;margin-top:8px">10<small> of 10</small></div><p>All pages tried opened in the installed app without internet.</p></div>
+        <div class="glass brand t"><div class="lab" style="font-weight:700;color:#fff">Ease of use</div><div class="num" style="font-size:92px;margin-top:8px">91<small>%</small></div><p>of tenant tasks were done without help; 94% after the redesign.</p></div>
       </div>
     </div>
   </div>
-  <div class="foot"><span class="hl" style="font-weight:600;font-size:24px">Objective 3 achieved: it works, it is fast, and tenants can use it.</span><div class="src"><span>Source: Tables 4-10, 4-11; Section 4.3.6</span><span class="pg"></span></div></div>
+  <div class="foot"><span></span><div class="src"><span>Source: Tables 4-10, 4-11; Section 4.3.6</span><span class="pg"></span></div></div>
 </section>
 
-<!-- ============ NAPAY: OBJECTIVE 4 (slides 12 to 14); CUARIO: THE CLOSE (15 to 17) ============ -->
+<!-- ============ NAPAY: OBJECTIVE 4 (slides 13 to 15); CUARIO: THE CLOSE (16 to 18) ============ -->
 
-<section class="slide" data-notes="Napay, Objective 4. ISO/IEC 25010 is an international standard that lists eight qualities of good software, such as usability, reliability and security. Seventeen people rated Hivelet from 1 to 5, in a Google Form: fourteen users, the landlady, ten tenants and three prospective tenants, gave 4.84; three IT evaluators gave 4.90. Both are Very High Quality, which is 4.21 to 5.00, and every quality each group rated is Very High Quality; only the IT evaluators rated Maintainability, because it needs reading the code. We show the two groups separately because they answered different questions. Before the redesign the ratings were 4.75 and 4.34.">
-  {{top:Objective 4 &middot; Evaluate}}
-  <div class="body">
-    <h1>Objective 4: Evaluation Results</h1>
-    <div class="lead"><b>ISO/IEC 25010</b> is an international standard that lists 8 qualities of good software. 17 people rated Hivelet from 1 to 5 in a <b>Google Form</b>.</div>
+<section class="slide" data-notes="Napay, Objective 4. Read the objective once. ISO/IEC 25010 is an international standard that lists eight qualities of good software, such as usability, reliability and security. Seventeen people rated Hivelet from 1 to 5, in a Google Form: fourteen users, the landlady, ten tenants and three prospective tenants, gave 4.84; three IT evaluators gave 4.90. Both are Very High Quality, which is 4.21 to 5.00, and every quality each group rated is Very High Quality; only the IT evaluators rated Maintainability, because it needs reading the code. We show the two groups separately because they answered different questions. Before the redesign the ratings were 4.75 and 4.34.">
+  <div class="body ob">
+    {{obj:4}}
+    <h1 class="sub">Evaluation Results</h1>
+    <div class="lead" style="margin-top:8px;max-width:none">Seventeen respondents rated Hivelet from 1 to 5 on each ISO/IEC 25010 quality through a Google Form.</div>
     <div class="grow">
       <div class="row c2">
-        <div class="glass brand t" style="padding:44px"><div class="num" style="font-size:170px">4.84</div><h2 style="margin-top:16px">14 users</h2><p>the landlady, 10 tenants, 3 prospective tenants</p></div>
-        <div class="glass t" style="padding:44px"><div class="num" style="font-size:170px">4.90</div><h2 style="margin-top:16px">3 IT evaluators</h2><p>IT professionals and developers who also read the code</p></div>
+        <div class="glass brand t" style="padding:34px 40px"><div class="num" style="font-size:140px">4.84</div><h2 style="margin-top:10px">14 users</h2><p>The landlady, 10 tenants and 3 prospective tenants</p></div>
+        <div class="glass t" style="padding:34px 40px"><div class="num" style="font-size:140px">4.90</div><h2 style="margin-top:10px">3 IT evaluators</h2><p>IT professionals and developers who also read the code</p></div>
       </div>
+      <div class="glass key" style="margin-top:20px"><i>{{i:check}}</i><span>Both groups rated Hivelet <span class="hl">Very High Quality</span> (4.21 to 5.00) on every quality they rated.</span></div>
     </div>
   </div>
-  <div class="foot"><span style="font-size:24px;color:var(--ink)"><b>Both: Very High Quality</b> (4.21 to 5.00), on every quality each group rated.</span><div class="src"><span>Source: Tables 4-14, 4-17; Appendix J</span><span class="pg"></span></div></div>
+  <div class="foot"><span></span><div class="src"><span>Source: Tables 4-14, 4-17; Appendix J</span><span class="pg"></span></div></div>
 </section>
 
-<section class="slide" data-notes="Napay. Objective 4 also asks us to improve the system. We made 51 changes because of a finding from feedback or testing; this is Table 4-19, by where each finding came from. Point at the biggest: the first round of IT evaluators made 14 comments, and we made all 14, for example moving filters out of a pop-up. Our own development reviews found 11, such as page names that differed between menu, tab and heading. Comparing every screen with the database found 7, such as a payment history that showed no payments. The rest came from the landlady's review on her phone, the checks before testing day, testing day itself, the security reviews and the survey. Every one of the 51, with its finding, is in Appendix M, Table M-18. Most were made the same day the finding arrived.">
-  {{top:Objective 4 &middot; Evaluate}}
-  <div class="body" style="top:160px">
-    <h1>Objective 4: The 51 Improvements</h1>
-    <div class="grow">
-      <div class="row" style="grid-template-columns:420px 1fr">
-        <div class="glass brand t" style="padding:40px;justify-content:center"><div class="num" style="font-size:170px">51</div><h2 style="margin-top:12px">changes, each made because of a finding</h2><p>from feedback and testing. Every one is listed in Appendix M, Table&nbsp;M&#8209;18.</p></div>
-        <div class="glass" style="padding:6px 34px">
-          <table style="width:100%;border-collapse:collapse;font-size:23px">
-            <tr style="color:var(--ink-faint);font-size:19px"><td style="padding:10px 0;border-bottom:1px solid rgba(23,96,63,.18)">Where the finding came from</td><td style="text-align:right;padding-right:22px;border-bottom:1px solid rgba(23,96,63,.18)">Changes</td><td style="border-bottom:1px solid rgba(23,96,63,.18)">For example</td></tr>
-            <tr style="font-weight:700;color:var(--brand)"><td style="padding:11px 0">The first IT evaluators&rsquo; comments</td><td style="text-align:right;padding-right:22px;font-family:var(--sora)">14</td><td>filters moved out of a pop-up</td></tr>
-            <tr style="border-top:1px solid rgba(23,96,63,.1)"><td style="padding:11px 0">Our development reviews</td><td style="text-align:right;padding-right:22px;font-family:var(--sora);font-weight:700">11</td><td>page names that did not match</td></tr>
-            <tr style="border-top:1px solid rgba(23,96,63,.1)"><td style="padding:11px 0">Every screen compared with the database</td><td style="text-align:right;padding-right:22px;font-family:var(--sora);font-weight:700">7</td><td>a payment history showing none</td></tr>
-            <tr style="border-top:1px solid rgba(23,96,63,.1)"><td style="padding:11px 0">Checks before testing day</td><td style="text-align:right;padding-right:22px;font-family:var(--sora);font-weight:700">5</td><td>one starting password for all</td></tr>
-            <tr style="border-top:1px solid rgba(23,96,63,.1)"><td style="padding:11px 0">The landlady&rsquo;s review on a phone</td><td style="text-align:right;padding-right:22px;font-family:var(--sora);font-weight:700">4</td><td>edit buttons hidden on touch</td></tr>
-            <tr style="border-top:1px solid rgba(23,96,63,.1)"><td style="padding:11px 0">The survey</td><td style="text-align:right;padding-right:22px;font-family:var(--sora);font-weight:700">4</td><td>a tenant asked to see the deposit</td></tr>
-            <tr style="border-top:1px solid rgba(23,96,63,.1)"><td style="padding:11px 0">Testing day</td><td style="text-align:right;padding-right:22px;font-family:var(--sora);font-weight:700">3</td><td>updates needed a refresh</td></tr>
-            <tr style="border-top:1px solid rgba(23,96,63,.1)"><td style="padding:11px 0">Security reviews</td><td style="text-align:right;padding-right:22px;font-family:var(--sora);font-weight:700">3</td><td>breached passwords accepted</td></tr>
+<section class="slide" data-notes="Napay. Objective 4 also asks us to optimize the system. We made 51 changes because of a finding from feedback or testing; this is Table 4-19, by where each finding came from. Point at the biggest: the first round of IT evaluators made 14 comments, and we made all 14, for example moving filters out of a pop-up. Our own development reviews found 11, such as page names that differed between menu, tab and heading. Comparing every screen with the database found 7, such as a payment history that showed no payments. The rest came from the landlady's review on her phone, the checks before testing day, testing day itself, the security reviews and the survey. Every one of the 51, with its finding, is in Appendix M, Table M-18. Most were made the same day the finding arrived.">
+  <div class="body ob">
+    {{obj:4}}
+    <h1 class="sub">Improvements Made from the Findings</h1>
+    <div class="grow" style="margin-top:4px">
+      <div class="row" style="grid-template-columns:360px 1fr">
+        <div class="glass brand t" style="padding:32px;justify-content:center"><div class="num" style="font-size:150px">51</div><h2 style="margin-top:10px">changes</h2><p>Each was made in response to a finding. All are listed in Appendix M, Table&nbsp;M&#8209;18.</p></div>
+        <div class="glass" style="padding:2px 30px">
+          <table class="tbl" style="font-size:28px">
+            <tr class="h"><td>Source of the finding</td><td class="n" style="font-family:inherit;font-weight:600">No.</td><td style="padding-left:24px">Example</td></tr>
+            <tr style="color:var(--brand);font-weight:700"><td>First IT evaluation</td><td class="n">14</td><td style="padding-left:24px">Filters moved out of a pop-up</td></tr>
+            <tr><td>Development reviews</td><td class="n">11</td><td style="padding-left:24px">Page names made consistent</td></tr>
+            <tr><td>Screens checked against the database</td><td class="n">7</td><td style="padding-left:24px">Payment history fixed</td></tr>
+            <tr><td>Checks before testing day</td><td class="n">5</td><td style="padding-left:24px">Unique starting passwords</td></tr>
+            <tr><td>The landlady&rsquo;s review on a phone</td><td class="n">4</td><td style="padding-left:24px">Edit buttons shown on touch</td></tr>
+            <tr><td>The survey</td><td class="n">4</td><td style="padding-left:24px">Deposit shown to tenants</td></tr>
+            <tr><td>Testing day</td><td class="n">3</td><td style="padding-left:24px">Live updates without refresh</td></tr>
+            <tr><td>Security reviews</td><td class="n">3</td><td style="padding-left:24px">Leaked passwords refused</td></tr>
           </table>
         </div>
       </div>
     </div>
   </div>
-  <div class="foot"><span>Most were made the day the finding arrived.</span><div class="src"><span>Source: Table 4-19; Appendix M, Table M-18</span><span class="pg"></span></div></div>
+  <div class="foot"><span></span><div class="src"><span>Source: Table 4-19; Appendix M, Table M-18</span><span class="pg"></span></div></div>
 </section>
 
 <section class="slide" data-notes="Napay. We also say where our own measurements were less favourable than the ratings, before anyone asks. Security: when you sign in, the browser keeps a sign-in token, a pass that proves who you are on every request. We keep it in the browser's storage, where a script injected into the page could read it. The fix is a protected cookie that scripts cannot read. And sign-in takes a password only: no second step, like a code sent to the phone, even for the landlady. Maintainability: a request handler is the piece of server code that answers one request, such as record this payment. 154 of our 204 database calls are written inside those handlers, about three in four, so the rules for one kind of record are spread across every handler that touches it. The fix is one service module per kind of record, which the handlers call. Neither affects what users see today, and both are in our recommendations. Objective 4 achieved. Hand back to Cuario.">
-  {{top:Objective 4 &middot; Evaluate}}
-  <div class="body" style="top:160px">
-    <h1>Objective 4: What Remains, Named by Us</h1>
-    <div class="lead" style="margin-top:12px">Where our own measurements were less favourable than the ratings.</div>
+  <div class="body ob">
+    {{obj:4}}
+    <h1 class="sub">Remaining Limitations</h1>
+    <div class="lead" style="margin-top:8px;max-width:none">The team&rsquo;s own measurements found two areas weaker than the ratings suggest. Both are in the recommendations.</div>
     <div class="grow">
       <div class="row c2">
-        <div class="glass t" style="padding:38px;min-height:470px">
+        <div class="glass t" style="padding:32px">
           <div style="display:flex;gap:18px;align-items:center"><div class="ico" style="background:var(--wait-soft);color:var(--wait)">{{i:lock}}</div><h2>Security</h2></div>
-          <p><b style="color:var(--ink)">The sign-in token</b>, the pass that proves who you are, is kept in the browser&rsquo;s storage, where an injected script could read it.</p>
-          <p><b style="color:var(--ink)">A password only:</b> no second sign-in step, even for the landlady.</p>
-          <p class="hl" style="font-weight:600;margin-top:auto">Fix: a protected cookie, and a second step.</p>
+          <p>The sign-in token is kept in the browser&rsquo;s storage, where an injected script could read it. Sign-in also has no second step, even for the landlady.</p>
+          <p class="hl" style="font-weight:600;margin-top:auto">Recommended fix: a protected cookie and a second sign-in step.</p>
         </div>
-        <div class="glass t" style="padding:38px">
+        <div class="glass t" style="padding:32px">
           <div style="display:flex;gap:18px;align-items:center"><div class="ico" style="background:var(--wait-soft);color:var(--wait)">{{i:code}}</div><h2>Maintainability</h2></div>
-          <p><b style="color:var(--ink)">154 of 204 database calls</b> are written inside the request handlers, the code that answers each request.</p>
-          <p>So the rules for one kind of record are spread across every handler that touches it.</p>
-          <p class="hl" style="font-weight:600;margin-top:auto">Fix: one service module per kind of record.</p>
+          <p>154 of 204 database calls are written inside the request handlers, so the rules for one kind of record are spread across many places.</p>
+          <p class="hl" style="font-weight:600;margin-top:auto">Recommended fix: one service module for each kind of record.</p>
         </div>
       </div>
     </div>
   </div>
-  <div class="foot"><span class="hl" style="font-weight:600;font-size:24px">Objective 4 achieved: evaluated and improved. Both are in our recommendations.</span><div class="src"><span>Source: Sections 4.4.3 to 4.4.5</span><span class="pg"></span></div></div>
+  <div class="foot"><span></span><div class="src"><span>Source: Sections 4.4.3 to 4.4.5</span><span class="pg"></span></div></div>
 </section>
 
 <section class="slide" data-notes="Cuario closes. One line per objective. All four objectives were achieved.">
   {{top:Conclusions}}
   <div class="body">
-    <h1>Conclusions: All Four Objectives Achieved</h1>
+    <h1>Conclusions</h1>
+    <div class="lead">All four objectives of the study were achieved.</div>
     <div class="grow">
-      <div style="display:flex;flex-direction:column;gap:18px">
-        <div class="glass key"><i>{{i:check}}</i><span><span class="hl">1 Analyze:</span> all four areas studied; every gap traced to a requirement and a module.</span></div>
-        <div class="glass key"><i>{{i:check}}</i><span><span class="hl">2 Develop:</span> all six features built and in use on her real records; GCash works in the test environment.</span></div>
-        <div class="glass key"><i>{{i:check}}</i><span><span class="hl">3 Pilot test:</span> 82 of 83 tests passed (98.8%), with no critical defect.</span></div>
-        <div class="glass key"><i>{{i:check}}</i><span><span class="hl">4 Evaluate:</span> Very High Quality, 4.84 from users and 4.90 from IT evaluators; 51 improvements.</span></div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="glass key"><i>{{i:check}}</i><span><span class="hl">Objective 1.</span> The existing practices were analyzed in all four areas, and every gap was traced to a system requirement.</span></div>
+        <div class="glass key"><i>{{i:check}}</i><span><span class="hl">Objective 2.</span> All six features were developed and are in use with her real records; GCash works end to end in Adyen&rsquo;s test environment.</span></div>
+        <div class="glass key"><i>{{i:check}}</i><span><span class="hl">Objective 3.</span> In the pilot test, 82 of 83 tests passed (98.8%) with no critical defect, and the one failure was fixed.</span></div>
+        <div class="glass key"><i>{{i:check}}</i><span><span class="hl">Objective 4.</span> Users rated Hivelet 4.84 and IT evaluators 4.90, both Very High Quality, and 51 improvements were made.</span></div>
       </div>
     </div>
   </div>
@@ -398,9 +426,9 @@ p{font-size:28px;line-height:1.4;color:var(--ink-soft)}
     <h1>Recommendations</h1>
     <div class="grow">
       <div class="row c3">
-        <div class="glass t" style="min-height:400px"><div class="ico">{{i:user}}</div><h2>For the landlady</h2><p>Enter each receipt in Hivelet.</p><p>Back up before changing records.</p></div>
-        <div class="glass brand t"><div class="ico" style="background:rgba(255,255,255,.14);color:#fff">{{i:code}}</div><h2>For the system</h2><p>Take GCash live, if the owner wants it.</p><p>Fix the two sign-in weaknesses.</p><p>Organize the database code.</p></div>
-        <div class="glass t"><div class="ico">{{i:search}}</div><h2>For future researchers</h2><p>Test against real data, not only test cases.</p><p>Evaluate longer, with every tenant.</p></div>
+        <div class="glass t" style="min-height:480px"><div class="ico">{{i:user}}</div><h2>For the landlady</h2><p>Record each receipt in Hivelet&rsquo;s Monthly Income.</p><p>Take a backup before changing any records.</p></div>
+        <div class="glass brand t"><div class="ico" style="background:rgba(255,255,255,.14);color:#fff">{{i:code}}</div><h2>For the system</h2><p>Enable live GCash payments if the owner chooses to.</p><p>Move the sign-in token to a protected cookie, and add a second sign-in step.</p><p>Organize the database code into one module per kind of record.</p></div>
+        <div class="glass t"><div class="ico">{{i:search}}</div><h2>For future researchers</h2><p>Test a system against its real data, not only prepared test cases.</p><p>Run a longer evaluation that includes every tenant.</p></div>
       </div>
     </div>
   </div>
@@ -412,8 +440,8 @@ p{font-size:28px;line-height:1.4;color:var(--ink-soft)}
     <div>
       <div style="display:flex;justify-content:center">{{mark:130}}</div>
       <div style="font-family:var(--sora);font-weight:700;font-size:130px;letter-spacing:-.06em;margin-top:40px">Thank you.</div>
-      <div style="font-size:36px;color:#cfe3d6;margin-top:18px">Next: a live demonstration</div>
-      <div style="font-family:var(--sora);font-weight:600;font-size:30px;color:#5fc28e;margin-top:40px">hivelet.vercel.app</div>
+      <div style="font-size:38px;color:#cfe3d6;margin-top:18px">Next: a live demonstration</div>
+      <div style="font-family:var(--sora);font-weight:600;font-size:32px;color:#5fc28e;margin-top:40px">hivelet.vercel.app</div>
     </div>
   </div>
 </section>
@@ -421,10 +449,10 @@ p{font-size:28px;line-height:1.4;color:var(--ink-soft)}
 <!-- ============ BACKUP: ONLY IF THE PANEL ASKS ============ -->
 
 <section class="slide dark" data-notes="Backup slides. Do not present. Jump here only when a question needs one.">
-  <div style="position:absolute;left:120px;top:400px">
-    <div style="font-size:24px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5fc28e">Backup slides</div>
+  <div style="position:absolute;left:120px;top:360px">
+    <div style="font-size:28px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5fc28e">Backup slides</div>
     <div style="font-family:var(--sora);font-weight:700;font-size:96px;letter-spacing:-.05em;margin-top:16px">For questions only</div>
-    <div style="font-size:28px;color:#a9baaf;margin-top:18px;line-height:1.5">19 How it is built &middot; 20 Repairs screen &middot; 21 Public website &middot; 22 Related studies &middot; 23 Framework<br>24 Context diagram &middot; 25 Data flow &middot; 26 Use cases &middot; 27 ERD &middot; 28 Full ratings &middot; 29 Defects &middot; 30 Security</div>
+    <div style="font-size:30px;color:#a9baaf;margin-top:18px;line-height:1.6">20 How it is built &middot; 21 Repairs screen &middot; 22 Public website &middot; 23 Related studies &middot; 24 Framework<br>25 Context diagram &middot; 26 Data flow &middot; 27 Use cases &middot; 28 ERD &middot; 29 Full ratings &middot; 30 Defects &middot; 31 Security</div>
   </div>
   <div class="foot"><span></span><div class="src"><span class="pg"></span></div></div>
 </section>
@@ -432,51 +460,51 @@ p{font-size:28px;line-height:1.4;color:var(--ink-soft)}
 <section class="slide" data-notes="Backup. The browser never talks to the database directly. The app on the phone or computer talks only to our server program, an Express API on Vercel. Only the server reads and writes the PostgreSQL database on Supabase, which has row-level security on every table, so a request that does not pass the server&#39;s sign-in and role checks reaches no data. GCash payment details go from Adyen's own form straight to Adyen, never through our server.">
   {{top:Backup}}
   <div class="body">
-    <h1>How It Is Built</h1>
-    <div class="lead">The app never reaches the database directly. Every request passes through our server first.</div>
+    <h1>System Architecture</h1>
+    <div class="lead">The app never reaches the database directly; every request passes through the server first. GCash payment details go from Adyen&rsquo;s form directly to Adyen, never through the server.</div>
     <div class="grow">
       <div style="display:grid;grid-template-columns:1fr 70px 1fr 70px 1fr;align-items:stretch">
-        <div class="glass t" style="min-height:300px"><div class="ico">{{i:phone}}</div><h2>The app</h2><p>On a phone or computer. Vue 3, TypeScript</p></div>
+        <div class="glass t" style="min-height:300px"><div class="ico">{{i:phone}}</div><h2>The app</h2><p>Runs on a phone or computer. Built with Vue 3 and TypeScript.</p></div>
         <div style="display:grid;place-items:center;color:var(--brand)"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
-        <div class="glass brand t"><div class="ico" style="background:rgba(255,255,255,.14);color:#fff">{{i:server}}</div><h2>Our server</h2><p>Checks who you are and what you may do. Express on Vercel</p></div>
+        <div class="glass brand t"><div class="ico" style="background:rgba(255,255,255,.14);color:#fff">{{i:server}}</div><h2>The server</h2><p>Checks each user&rsquo;s identity and role. Express on Vercel.</p></div>
         <div style="display:grid;place-items:center;color:var(--brand)"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
-        <div class="glass t"><div class="ico">{{i:db}}</div><h2>The database</h2><p>Row-level security on every table. PostgreSQL on Supabase</p></div>
+        <div class="glass t"><div class="ico">{{i:db}}</div><h2>The database</h2><p>Row-level security on every table. PostgreSQL on Supabase.</p></div>
       </div>
     </div>
   </div>
-  <div class="foot"><span>GCash payment details go to Adyen directly, never through our server.</span><div class="src"><span>Source: Figure 4-2, Table 4-4</span><span class="pg"></span></div></div>
+  <div class="foot"><span></span><div class="src"><span>Source: Figure 4-2, Table 4-4</span><span class="pg"></span></div></div>
 </section>
 
 <section class="slide" data-notes="Backup. The repairs board: to dispatch, in progress, done.">
   {{top:Backup}}
   <div class="body">
-    <h1>Repair Requests, as the Landlady Sees Them</h1>
+    <h1>Repair Requests: the Landlady&rsquo;s View</h1>
     <div class="grow"><div style="display:flex;justify-content:center"><div class="shot" style="height:640px;aspect-ratio:2732/1800"><img src="{{img:repairs}}" alt="Repairs board"></div></div></div>
   </div>
-  <div class="foot"><span>Sample names and requests.</span><div class="src"><span>Source: Figure 4-6</span><span class="pg"></span></div></div>
+  <div class="foot"><span></span><div class="src"><span>Sample names and requests &middot; Source: Figure 4-6</span><span class="pg"></span></div></div>
 </section>
 
 <section class="slide" data-notes="Backup. The public website: a unit, its rate and floor plan, and Inquire now, with no account needed.">
   {{top:Backup}}
   <div class="body">
-    <h1>The Public Website, for People Looking for a Room</h1>
+    <h1>Public Website for Prospective Tenants</h1>
     <div class="grow"><div style="display:flex;justify-content:center"><div class="shot" style="height:640px;aspect-ratio:2732/1800"><img src="{{img:catalogue}}" alt="Public unit catalogue"></div></div></div>
   </div>
-  <div class="foot"><span>No account is needed to send an inquiry.</span><div class="src"><span>Source: Figure 4-4</span><span class="pg"></span></div></div>
+  <div class="foot"><span></span><div class="src"><span>Source: Figure 4-4</span><span class="pg"></span></div></div>
 </section>
 
 <section class="slide" data-notes="Backup. Each study solves one part; none joins records, money, requests and inquiries for a small, cash-based boarding house. Canlas et al. 2026 is the closest in method; Puspasari et al. 2025 is used only by the manager.">
   {{top:Backup}}
   <div class="body">
     <h1>Related Studies</h1>
-    <div class="lead">Each study solves one part. None joins them for a small boarding house that runs on cash.</div>
+    <div class="lead">Each study addresses one part of the problem. None combines them for a small boarding house that runs on cash.</div>
     <div class="grow">
       <div class="row" style="grid-template-columns:repeat(5,1fr)">
-        <div class="glass t" style="min-height:300px"><h2 style="font-size:27px">Magno et al., 2024</h2><p>Apartment rental records and tasks</p></div>
-        <div class="glass t"><h2 style="font-size:27px">Pernate et al., 2025</h2><p>Finding and booking boarding house rooms</p></div>
-        <div class="glass t"><h2 style="font-size:27px">Mangca, 2023</h2><p>Boarding house booking with text alerts</p></div>
-        <div class="glass t"><h2 style="font-size:27px">Puspasari et al., 2025</h2><p>Billing alerts, used only by the manager</p></div>
-        <div class="glass t"><h2 style="font-size:27px">Canlas et al., 2026</h2><p>Dormitory repair reporting; Agile, ISO/IEC 25010</p></div>
+        <div class="glass t" style="min-height:300px"><h2 style="font-size:29px">Magno et al., 2024</h2><p>Apartment rental records and tasks</p></div>
+        <div class="glass t"><h2 style="font-size:29px">Pernate et al., 2025</h2><p>Finding and booking boarding house rooms</p></div>
+        <div class="glass t"><h2 style="font-size:29px">Mangca, 2023</h2><p>Boarding house booking with text alerts</p></div>
+        <div class="glass t"><h2 style="font-size:29px">Puspasari et al., 2025</h2><p>Billing alerts, used only by the manager</p></div>
+        <div class="glass t"><h2 style="font-size:29px">Canlas et al., 2026</h2><p>Dormitory repair reporting; Agile, ISO/IEC 25010</p></div>
       </div>
     </div>
   </div>
@@ -493,14 +521,15 @@ p{font-size:28px;line-height:1.4;color:var(--ink-soft)}
   {{top:Backup}}
   <div class="body">
     <h1>Ratings for Each Quality</h1>
+    <div class="lead">Every mean is Very High Quality. The users&rsquo; Security rating is the landlady&rsquo;s alone.</div>
     <div class="glass" style="margin-top:30px;padding:10px 40px">
-      <table style="width:100%;border-collapse:collapse;font-size:27px">
-        <thead><tr style="text-align:left;color:var(--ink-faint);font-size:22px"><th style="padding:12px 0;font-weight:600">Quality (ISO/IEC 25010)</th><th style="text-align:right;font-weight:600">Users</th><th style="text-align:right;font-weight:600">IT evaluators</th></tr></thead>
+      <table style="width:100%;border-collapse:collapse;font-size:28px">
+        <thead><tr style="text-align:left;color:var(--ink-faint);font-size:28px"><th style="padding:12px 0;font-weight:600">Quality (ISO/IEC 25010)</th><th style="text-align:right;font-weight:600">Users</th><th style="text-align:right;font-weight:600">IT evaluators</th></tr></thead>
         <tbody style="font-variant-numeric:tabular-nums">{{rows}}</tbody>
       </table>
     </div>
   </div>
-  <div class="foot"><span>Every mean is Very High Quality. Users&rsquo; Security is the landlady&rsquo;s rating.</span><div class="src"><span>Source: Table 4-17</span><span class="pg"></span></div></div>
+  <div class="foot"><span></span><div class="src"><span>Source: Table 4-17</span><span class="pg"></span></div></div>
 </section>
 
 <section class="slide" data-notes="Backup. 35 defects across all testing activities, none critical: 32 fixed, 3 accepted as low risk, each with its reason in the security audit.">
@@ -509,23 +538,23 @@ p{font-size:28px;line-height:1.4;color:var(--ink-soft)}
     <h1>Defects Found During Testing</h1>
     <div class="grow">
       <div class="row" style="grid-template-columns:1fr 1fr 1.6fr">
-        <div class="glass t" style="min-height:330px"><div class="num" style="font-size:120px">35</div><h2>found</h2><p>none of them critical</p></div>
+        <div class="glass t" style="min-height:330px"><div class="num" style="font-size:120px">35</div><h2>found</h2><p>None of them was critical.</p></div>
         <div class="glass brand t"><div class="num" style="font-size:120px">32</div><h2>fixed</h2></div>
-        <div class="glass t"><div class="num note" style="font-size:120px">3</div><h2>accepted as low risk</h2><p>Sign-in attempt limits counted per server; signing out does not cancel a token; a wide connection policy</p></div>
+        <div class="glass t"><div class="num note" style="font-size:120px">3</div><h2>accepted as low risk</h2><p>Sign-in attempt limits are counted per server; signing out does not cancel a token; the connection policy is wide.</p></div>
       </div>
     </div>
   </div>
   <div class="foot"><span></span><div class="src"><span>Source: Table 4-20</span><span class="pg"></span></div></div>
 </section>
 
-<section class="slide" data-notes="Backup. Security controls in place, and the two weaknesses we name ourselves: the sign-in token is kept in browser storage, and there is no second sign-in step for the administrator.">
+<section class="slide" data-notes="Backup. Security controls in place, and the two weaknesses identified by the team: the sign-in token is kept in browser storage, and there is no second sign-in step for the administrator.">
   {{top:Backup}}
   <div class="body">
     <h1>Security</h1>
     <div class="grow">
       <div class="row c2">
-        <div class="glass t" style="min-height:420px"><div class="ico">{{i:shield}}</div><h2>In place</h2><p>Passwords stored only in scrambled form (bcrypt). At least 10 characters with a letter and a number; known leaked passwords refused. Account locks after 5 wrong tries. Each person reaches only their own records. Every landlady action logged, and the log cannot be edited.</p></div>
-        <div class="glass t"><div class="ico" style="background:var(--wait-soft);color:var(--wait)">{{i:alertc}}</div><h2>Two weaknesses we name ourselves</h2><p>The sign-in is kept in browser storage: move it to a protected cookie.</p><p>Add a second sign-in step for the landlady.</p></div>
+        <div class="glass t" style="min-height:420px"><div class="ico">{{i:shield}}</div><h2>Controls in place</h2><p>Passwords are stored only as bcrypt hashes. They need at least 10 characters with a letter and a number, and known leaked passwords are refused. An account locks after 5 wrong tries. Each person reaches only their own records. Every landlady action is logged, and the log cannot be edited.</p></div>
+        <div class="glass t"><div class="ico" style="background:var(--wait-soft);color:var(--wait)">{{i:alertc}}</div><h2>Two weaknesses identified by the team</h2><p>The sign-in token is kept in browser storage; it should move to a protected cookie.</p><p>The landlady&rsquo;s sign-in should have a second step.</p></div>
       </div>
     </div>
   </div>

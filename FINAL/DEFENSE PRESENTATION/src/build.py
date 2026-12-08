@@ -64,6 +64,21 @@ def top(label):
     return f'<div class="top"><div class="word">{mark(46)}Hivelet</div><div class="where">{label}</div></div>'
 
 
+# The four specific objectives, word for word from Section 1.2 (FINAL/_src/CHAPTER_1.md).
+OBJ = {
+    1: 'To analyze the existing apartment management practices of the Fe Galang Da Silva Boarding House to determine the challenges in tenant management, financial tracking, communication, and booking processes, and establish system requirements based on the identified operational gaps and user needs.',
+    2: 'To develop the Hivelet system to feature tenant and room management, booking and reservation management, financial tracking with optional online payment recording, a maintenance ticketing and notification system, role-based access control for administrators and tenants, and Progressive Web Application (PWA) support for responsive cross-device accessibility.',
+    3: 'To pilot test the developed Hivelet system for functionality, responsiveness, and operational performance.',
+    4: 'To evaluate and optimize the system based on the ISO/IEC 25010 software quality model in terms of: Functional suitability, Performance efficiency, Compatibility, Usability, Reliability, Security, Maintainability, Portability.',
+}
+
+
+def obj(n):
+    """Objective label in bold, then the objective itself in a formal serif."""
+    return (f'<div class="objhd"><div class="olab"><span>Objective {n}</span>'
+            f'<span class="word">{mark(40)}Hivelet</span></div><div class="ost">{OBJ[int(n)]}</div></div>')
+
+
 # Commits each week, Monday to Sunday, counted with `git log --format=%ad --date=short` on main,
 # 24 July to 19 November 2026. They sum to 2,137 (Table 3-5); 24 Jul to 28 Aug is 95 and
 # 12 Sep to 31 Oct is 1,732, as Section 3.2.3 says. The same counts as Figure 3-10.
@@ -89,21 +104,21 @@ def commits(w=1620, h=470):
         x0, x1 = X(D(a)), X(D(b))
         o.append(f'<rect x="{x0:.0f}" y="8" width="{x1 - x0:.0f}" height="{h - B - 8}" rx="14" fill="{fill}"/>')
         o.append(f'<text x="{x0 + 18:.0f}" y="46" font-family="Sora" font-weight="600" font-size="26" fill="{col}">{name}</text>')
-        o.append(f'<text x="{x0 + 18:.0f}" y="80" font-size="21" fill="#45524a">{sub}</text>')
+        o.append(f'<text x="{x0 + 18:.0f}" y="84" font-size="26" fill="#45524a">{sub}</text>')
     gx = X(D('2026-08-29')); gm = gx + (X(D('2026-09-12')) - gx) / 2
-    o.append(f'<text x="{gm:.0f}" y="46" text-anchor="middle" font-size="18" font-style="italic" fill="#5d6962">System design</text>'
-             f'<text x="{gm:.0f}" y="70" text-anchor="middle" font-size="18" font-style="italic" fill="#5d6962">documents</text>')
+    o.append(f'<text x="{gm:.0f}" y="46" text-anchor="middle" font-size="22" font-style="italic" fill="#5d6962">System design</text>'
+             f'<text x="{gm:.0f}" y="72" text-anchor="middle" font-size="22" font-style="italic" fill="#5d6962">documents</text>')
     for v in (0, 200, 400, 600):
         o.append(f'<line x1="{L}" x2="{w - R}" y1="{Y(v):.0f}" y2="{Y(v):.0f}" stroke="rgba(16,23,19,.1)"/>'
-                 f'<text x="{L - 12}" y="{Y(v) + 7:.0f}" text-anchor="end" font-size="20" fill="#5d6962">{v}</text>')
+                 f'<text x="{L - 12}" y="{Y(v) + 7:.0f}" text-anchor="end" font-size="24" fill="#5d6962">{v}</text>')
     bw = 6 / 7 * (X(d0 + dt.timedelta(days=7)) - X(d0))
     for day, n in WEEKS:
         x = X(D(day)) + .5 / 7 * (X(d0 + dt.timedelta(days=7)) - X(d0))
         o.append(f'<rect x="{x:.1f}" y="{Y(n):.1f}" width="{bw:.1f}" height="{Y(0) - Y(n):.1f}" rx="5" fill="#17603f"/>')
         if n >= 300:
-            o.append(f'<text x="{x + bw / 2:.0f}" y="{Y(n) - 10:.0f}" text-anchor="middle" font-family="Sora" font-weight="700" font-size="21" fill="#101713">{n}</text>')
+            o.append(f'<text x="{x + bw / 2:.0f}" y="{Y(n) - 10:.0f}" text-anchor="middle" font-family="Sora" font-weight="700" font-size="26" fill="#101713">{n}</text>')
     for m, lab in (('2026-08-01', 'August'), ('2026-09-01', 'September'), ('2026-10-01', 'October'), ('2026-11-01', 'November')):
-        o.append(f'<text x="{X(D(m)):.0f}" y="{h - 14}" font-size="21" fill="#45524a">{lab}</text>')
+        o.append(f'<text x="{X(D(m)):.0f}" y="{h - 14}" font-size="26" fill="#45524a">{lab}</text>')
     o.append('</svg>')
     return ''.join(o)
 
@@ -132,7 +147,7 @@ def rows():
     for name, u, t in T417:
         b = name == 'Overall'
         st = 'border-top:2px solid rgba(23,96,63,.25);font-weight:700' if b else 'border-top:1px solid rgba(23,96,63,.1)'
-        uc = 'color:var(--ink-faint);font-size:22px' if u == 'not rated' else ''
+        uc = 'color:var(--ink-faint)' if u == 'not rated' else ''
         out.append(f'<tr style="{st}"><td style="padding:11px 0">{name}</td><td style="text-align:right;{uc}">{u}</td><td style="text-align:right">{t}</td></tr>')
     return ''.join(out)
 
@@ -150,6 +165,8 @@ def build_html():
     s = re.sub(r'\{\{mark:(\d+)\}\}', lambda m: mark(int(m[1])), s)
     s = re.sub(r'\{\{marklight:(\d+)\}\}', lambda m: mark_light(int(m[1])), s)
     s = re.sub(r'\{\{top:([^}]*)\}\}', lambda m: top(m[1]), s)
+    s = re.sub(r'\{\{obj:(\d)\}\}', lambda m: obj(m[1]), s)
+    s = re.sub(r'\{\{objtext:(\d)\}\}', lambda m: OBJ[int(m[1])], s)
     s = re.sub(r'\{\{svg:(\w+)\}\}', lambda m: 'data:image/svg+xml;base64,' + b64(HERE / 'img' / f'{m[1]}.svg'), s)
     s = s.replace('{{commits}}', commits())
     s = s.replace('{{rows}}', rows())
