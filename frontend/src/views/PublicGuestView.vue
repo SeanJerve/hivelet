@@ -247,16 +247,13 @@ onMounted(async () => {
 /**
  * The compound location, for the reader who wants it in their own maps app.
  *
- * A plus code rather than a coordinate: `4PRJ+P4J` with its locality resolves
- * to roughly a fourteen-metre square, it is the form Sean gave for the
- * compound, and unlike a decimal pair a person can read it back and check it.
+ * Google's own place for the compound, "Galang's Compound" (13.141829,
+ * 123.7302585), from the link Lloyd sent on 13 Dec 2026. It replaces the plus
+ * code search for `4PRJ+P4J`, which Maps opened as a bare "4PRJ+P4J" pin
+ * instead of the named place (the place's own address is that same code).
  */
-const MAP_PLUS_CODE = "4PRJ+P4J";
-/** A short plus code needs its locality to resolve. The sentence shows only the code. */
-const MAP_PLUS_CODE_LOCALITY = "Old Albay District, Legazpi City, Albay";
-const mapLinkUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  `${MAP_PLUS_CODE} ${MAP_PLUS_CODE_LOCALITY}`
-)}`;
+const mapLinkUrl =
+  "https://www.google.com/maps/place/Galang's+Compound/@13.141829,123.7302585,18z/data=!4m6!3m5!1s0x33a103648fe297e5:0x54153ecf77cd6a!8m2!3d13.141829!4d123.7302585!16s%2Fg%2F11s7w342yj";
 </script>
 
 <template>
