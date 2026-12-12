@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hivelet: the whole story, start to finish</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>{{css}}
+.tl td:first-child{white-space:nowrap;font-family:var(--sora);font-weight:700;color:var(--brand);width:26mm}
+.tl td:last-child{color:var(--soft);font-size:10pt;width:36mm}
+.tl td{padding:6px 8px}
+.stage{font-family:var(--sora);font-weight:700;font-size:10pt;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);padding:5px 8px!important}
+.flow .tile h3{font-size:12pt}.flow .tile p{font-size:10pt;line-height:1.35}
+</style>
+</head>
+<body>
+<main>
+
+<section class="cover">
+  <div class="big">{{mark:520}}</div>
+  {{mark:64}}
+  <div class="k" style="margin-top:14mm">IT 124 Capstone Project 2 &middot; Group 4 &middot; Easy reviewer</div>
+  <h1>The Whole Story</h1>
+  <div class="sub">What we had, what we did, what went wrong, how we fixed it, and where each part is in the paper. Start to finish, in six pages.</div>
+  <div class="bot">
+    <b>Hivelet: A Web-Based Apartment Management System for Fe Galang Da Silva Boarding House</b><br>
+    Cuario, John Lloyd M. &middot; Loterte, Eljohn Paulo C. &middot; Napay, Victor Noel A. &middot; Rebancos, Sean Jerve Ll. &middot; Relos, Kiel Hedrix V.<br>
+    Adviser: Jayvee Christopher Vibar, DIT &middot; 12 December 2026<br>
+    Taken from the git history, the iteration and revision logs and the manuscript. <b>If this and &ldquo;DEC 1 FINAL COPY&rdquo; ever differ, the manuscript wins.</b>
+  </div>
+</section>
+
+<section>
+  <div class="kicker"><span class="n">1</span>In one breath</div>
+  <h1>The Story in 60 Seconds</h1>
+  <div class="tile" style="padding:16px 18px">
+    <p>A <b>33-unit</b> boarding house in Legazpi City ran on a workbook on a <b>USB flash drive</b>, a paper invoice book, <b>cash</b>, and messages that left no record. We interviewed the landlady, watched how she worked and read her workbook.</p>
+    <p>Moving her workbook into a database (<b>937 income rows, 1,327 expense allocations</b>) proved the problem: <b>43%</b> of income rows had no anniversary date and no deposit, and <b>five invoice numbers</b> were used twice. Her records were not missing. They were <b>not connected</b>.</p>
+    <p>So we built <b>Hivelet</b> in <b>two Agile iterations</b>, checked it against her real records, and tested it at three levels: <b>82 of 83 passed</b>, no critical defect. On <b>ISO/IEC 25010</b>, users rated it <b>4.84</b> and IT evaluators <b>4.90</b>, both Very High Quality. All four objectives were met, and her way of keeping the books stayed.</p>
+  </div>
+
+  <h2>The paper in one line</h2>
+  <div class="flow">
+    <div class="tile"><h3>Ch. 1</h3><p>Records are scattered; no system fits a small boarding house. Four objectives</p></div><div class="ar">&rsaquo;</div>
+    <div class="tile"><h3>Ch. 2</h3><p>The literature: the problem is fragmentation; each system solves one piece</p></div><div class="ar">&rsaquo;</div>
+    <div class="tile"><h3>Ch. 3</h3><p>How: Agile, six phases, first build plus two iterations; ISO 25010 by ISO 25040</p></div><div class="ar">&rsaquo;</div>
+    <div class="tile"><h3>Ch. 4</h3><p>Each objective answered: 4.1 analysis, 4.2 system, 4.3 testing, 4.4 evaluation</p></div><div class="ar">&rsaquo;</div>
+    <div class="tile brand"><h3 style="color:#fff">Ch. 5</h3><p>Each objective achieved; what to do next</p></div>
+  </div>
+  <div class="remember"><span class="t">The thread from start to end</span>
+    <p>Section 1.1 says the problem is records that are <b>not connected</b>. Conclusion 1 says the main problem was <b>not the lack of a digital tool but the lack of connection</b> between her records. The paper starts and ends on the same idea, proven in between.</p>
+  </div>
+
+</section>
+
+<section class="chapter">
+  <div class="kicker"><span class="n">2</span>What happened</div>
+  <h1>The Timeline</h1>
+  <p class="lead">In order, one line each. The last column is where it shows in the paper.</p>
+  <table class="tl">
+    <tr><td colspan="3" class="stage">Before any code</td></tr>
+    <tr><td>26 Feb, 2 Mar</td><td>First two consultations: find boarding house literature, offer it free, a new title; fix Chapter 1&rsquo;s gap, objectives and scope</td><td>Ch. 1, 2; 4.5</td></tr>
+    <tr><td>Proposal defense</td><td>We proposed <b>cash only</b>. The panel suggested exploring <b>Adyen for GCash</b>. We said she accepts only cash, so the room agreed to make it <b>optional</b></td><td>1.4</td></tr>
+    <tr><td>June 2026</td><td>First interview, at her house, by Lloyd: how records are kept, how rent is paid, how repairs and inquiries arrive. After that, continuous and face to face</td><td>3.2.1, Table 3-4</td></tr>
+    <tr><td colspan="3" class="stage">First build &middot; 24 Jul to 28 Aug &middot; not an iteration</td></tr>
+    <tr><td>24 Jul to 25 Aug</td><td>Repository started; her two reports specified; screens, database, sign-in, repairs, inquiries; GCash connected to Adyen</td><td>Appendix I</td></tr>
+    <tr><td>27 Aug</td><td><b>Her workbook transferred</b>: 937 + 1,327 rows. The gaps showed: 43% and five duplicate invoice numbers</td><td>4.1.1</td></tr>
+    <tr><td>29 Aug to 11 Sep</td><td>No code: the course&rsquo;s system design documents (Module 01)</td><td>App. T</td></tr>
+    <tr><td colspan="3" class="stage">Iteration 1 &middot; 12 Sep to 31 Oct &middot; check, then real users</td></tr>
+    <tr><td>12 to 14 Sep</td><td>System and documents checked against each other: <b>22 document errors, 15 defects</b> fixed; 7 automated check suites. An AI coding assistant (Claude) joined, reviewed by us</td><td>Table M-19; 3.1.1</td></tr>
+    <tr><td>13 to 20 Sep</td><td>Her answers: <b>33 units</b>, no grace period, no automatic rent increase, no email needed; the advance is the deposit; rent and water one bill; a rate per unit</td><td>Table 3-4</td></tr>
+    <tr><td>22 Sep</td><td>Third consultation: prove GCash in a sandbox, test with people too, 3 to 5 testers, document only major iterations</td><td>4.3, 4.4</td></tr>
+    <tr><td>24 Sep</td><td><b>Live on Vercel</b>; the Adyen webhook points at the live site</td><td>4.5</td></tr>
+    <tr><td>26 Sep</td><td><b>GCash works end to end</b> in Adyen&rsquo;s test environment, after Adyen fixed its test account. <b>Screen-versus-database audit</b>: 6 defects the checks missed, all fixed</td><td>4.2.4; 4.3.3</td></tr>
+    <tr><td>30 Sep</td><td><b>Testing day</b>: landlady, three tenants, one prospect. <b>82 of 83 passed</b>; tenants 31 of 34 tasks without help</td><td>4.3.4, 4.3.7</td></tr>
+    <tr><td>1 to 7 Oct</td><td>Acknowledgement receipts; offline reading; security review (12 found, 9 fixed, 3 accepted); evaluator&rsquo;s 14 comments all fixed; breached-password check</td><td>Tables 4-19, 4-20</td></tr>
+    <tr><td>7 to 20 Oct</td><td>First survey round. Chapters 4 and 5 written. No email anywhere: sign in by login ID or phone</td><td>App. M</td></tr>
+    <tr><td colspan="3" class="stage">Iteration 2 &middot; from 1 Nov &middot; redesign, second round</td></tr>
+    <tr><td>1 to 7 Nov</td><td><b>Glass redesign</b>, light and dark, no new module. Closed years locked; GCash pays the oldest bill</td><td>4.2.1; Figs 3-19 to 3-24</td></tr>
+    <tr><td>4 to 13 Nov</td><td>Form 2 arrives; DFDs redrawn in Gane and Sarson. <b>Rerun: 109 of 114 cases, none failed</b></td><td>App. L</td></tr>
+    <tr><td>31 Oct to 12 Nov</td><td>Second round: 10 tenants and 4 prospects did every task. <b>14 users rated 4.84; 3 IT evaluators 4.90</b></td><td>Table 4-17</td></tr>
+    <tr><td>13 Nov</td><td>Strict review. Settled on <b>two iterations</b>. Requirements graded: 33 as worded, 9 in part, 2 not as worded</td><td>3.2; Table M-32</td></tr>
+    <tr><td>18 Nov</td><td>Fourth consultation: show each phase&rsquo;s actual work in Chapter 3; the gap paragraph starts with &ldquo;However,&rdquo;</td><td>3.2.1 to 3.2.6</td></tr>
+    <tr><td>1 to 8 Dec</td><td><b>DEC 1 FINAL COPY</b>; Appendix T; Table 4-1 gets &ldquo;How it was found&rdquo;; films, slides, script; need-finding record</td><td>4.1; App. T</td></tr>
+  </table>
+</section>
+
+<section class="chapter">
+  <div class="kicker"><span class="n">3</span>What went wrong</div>
+  <h1>Mistakes We Found and Fixed</h1>
+  <p class="lead">Say these with confidence. Finding your own errors and proving the fix is a strength.</p>
+  <table>
+    <tr><th>What was wrong</th><th>How we found it</th><th>What we did</th></tr>
+    <tr><td>Screens built one unit short of the real count</td><td>Her answer, 13 Sep</td><td><b>33 units</b> everywhere</td></tr>
+    <tr><td>Cash could be collected with nothing written; a partial payment left the debt standing</td><td>Reading the system against its rules</td><td>Fixed, with a check suite for each</td></tr>
+    <tr><td>Screens invented data: tenants, arrears, prices, photos</td><td>The same reading</td><td>Removed. A failure shows &ldquo;&mdash;&rdquo;, never &#8369;0</td></tr>
+    <tr><td>Our schema file did not match the real database</td><td>6 of 8 wrong rules came from it</td><td>We ask the database itself now</td></tr>
+    <tr><td>Passwords and keys in the public repository</td><td>Security sweep</td><td>All rotated; a scanner blocks new ones</td></tr>
+    <tr><td>A tenant&rsquo;s page said &ldquo;Nothing recorded&rdquo; while every check passed</td><td>A screenshot, 26 Sep</td><td>Screen-versus-database audit: 6 defects</td></tr>
+    <tr><td>&#8369;0 shown with no connection</td><td>Testing day</td><td>Shows &ldquo;&mdash;&rdquo;; passed on 13 Oct</td></tr>
+    <tr><td>Two tenants shown paid rent as overdue</td><td>Audit of live records, 13 Oct</td><td>Corrected by two migrations</td></tr>
+    <tr><td>We said the panel asked for something it did not</td><td>Sean, 14 Sep</td><td>Every document corrected</td></tr>
+    <tr><td>Iterations counted three ways</td><td>Our own review</td><td>Settled on two, 13 Nov</td></tr>
+  </table>
+  <div class="remember"><span class="t">The one lesson</span>
+    <p>The most important defects <b>passed every automated check</b>. They were found only by comparing each screen with the records it claimed to show. That is Section 4.3.3 and Recommendation 7.</p>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="kicker"><span class="n">4</span>Before you speak</div>
+  <h1>Say This, Never That</h1>
+  <div class="grid g2">
+    <div class="call key"><span class="t">Say</span>
+      <p><b>33 units</b>, 32 occupied.</p>
+      <p><b>&ldquo;The landlady&rdquo;</b>: she manages it for the owner.</p>
+      <p>GCash through Adyen <b>works end to end in Adyen&rsquo;s test environment</b> and takes no real money. It is optional and not live, because going live needs <b>the owner&rsquo;s merchant onboarding documents</b>.</p>
+      <p><b>Two iterations</b>, after a first build.</p>
+      <p>A month with no receipt is <b>&ldquo;Not recorded&rdquo;</b>.</p>
+    </div>
+    <div class="call no"><span class="t">Never say</span>
+      <p>Any unit count but 33, &ldquo;the owner&rdquo; for her, or &ldquo;three iterations&rdquo;.</p>
+      <p>That the GCash payment is unfinished or not real.</p>
+      <p>That the panel told us how to design the system.</p>
+      <p>&ldquo;All 114 were rerun&rdquo;: 109 were.</p>
+      <p>Who the 50% Share is for. It is <b>only</b> a system-computed figure equal to half that row&rsquo;s Rent Amount, kept for ledger parity with the owner&rsquo;s historical spreadsheet.</p>
+    </div>
+  </div>
+  <div class="call warn"><span class="t">If asked for interview transcripts</span>
+    <p>There are none, and we say so. Need-finding was continuous, as Agile expects. The proof is dated: Table 3-4, her workbook, the testing day and her signed acceptance form.</p>
+  </div>
+
+</section>
+
+<section class="chapter">
+  <div class="kicker"><span class="n">5</span>Know cold</div>
+  <h1>The Numbers to Know</h1>
+  <div class="grid g4">
+    <div class="tile"><div class="num">33</div><div class="lab">units, 32 occupied</div></div>
+    <div class="tile"><div class="num">43<small>%</small></div><div class="lab">income rows with no anniversary date or deposit (402 of 937)</div></div>
+    <div class="tile"><div class="num">5</div><div class="lab">invoice numbers used twice</div></div>
+    <div class="tile"><div class="num">44</div><div class="lab">functional requirements; 49 business rules</div></div>
+    <div class="tile"><div class="num">82<small>/83</small></div><div class="lab">tests passed (98.8%), no critical defect</div></div>
+    <div class="tile"><div class="num">91<small>%</small></div><div class="lab">tenant tasks without help, round 1 (94% in round 2)</div></div>
+    <div class="tile"><div class="num">6</div><div class="lab">defects only the screen-versus-database audit found</div></div>
+    <div class="tile"><div class="num">51</div><div class="lab">changes made in response to evaluation</div></div>
+    <div class="tile brand"><div class="num">4.84</div><div class="lab">users (n = 14), Very High Quality</div></div>
+    <div class="tile brand"><div class="num">4.90</div><div class="lab">IT evaluators (n = 3), Very High Quality</div></div>
+    <div class="tile"><div class="num">&#8369;200</div><div class="lab">water per occupant per month</div></div>
+    <div class="tile"><div class="num">3.05<small>s</small></div><div class="lab">slowest screen, on an iPhone over mobile data</div></div>
+  </div>
+  <h2>Each objective, and its proof</h2>
+  <table>
+    <tr><th>Objective</th><th>Proof</th><th>Where</th></tr>
+    <tr><td><b>1</b> Analyze her practices, set the requirements</td><td>Four problems from her own records; 44 requirements, 49 business rules</td><td>4.1, Table 4-1</td></tr>
+    <tr><td><b>2</b> Develop the six features</td><td>All six built, in use on her real records</td><td>4.2</td></tr>
+    <tr><td><b>3</b> Pilot test</td><td>82 of 83 passed (98.8%), above the course&rsquo;s 90%</td><td>4.3, Table 4-12</td></tr>
+    <tr><td><b>4</b> Evaluate on ISO/IEC 25010</td><td>4.84 users, 4.90 evaluators; 51 changes in response</td><td>4.4, Table 4-17</td></tr>
+  </table>
+</section>
+
+</main>
+</body>
+</html>
